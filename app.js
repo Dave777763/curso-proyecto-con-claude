@@ -1,5 +1,5 @@
 // Botones de copiar en prompts y bloques de código
-document.querySelectorAll('.prompt, pre').forEach(bloque => {
+document.querySelectorAll('.prompt, pre:not(.esquema)').forEach(bloque => {
   const texto = bloque.innerText.trim();
   const boton = document.createElement('button');
   boton.type = 'button';

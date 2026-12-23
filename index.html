@@ -29,6 +29,15 @@
     <li><a href="#excalidraw">Prompts con Excalidraw</a></li>
     <li><a href="#mcp-propio">Crear un MCP propio</a></li>
     <li><a href="#agentes">Skill o agente</a></li>
+    <li><a href="#paralelo">Subagentes en paralelo</a></li>
+    <li><a href="#ejercicio">Ejercicio: 3 competidores</a></li>
+    <li><a href="#tres-piezas">Skill, agente y subagente</a></li>
+    <li><a href="#decision">La tabla de decisión</a></li>
+    <li><a href="#tools-model">Tools y model</a></li>
+    <li><a href="#errores">3 errores al delegar</a></li>
+    <li><a href="#revisor">Subagente revisor</a></li>
+    <li><a href="#hooks">Hooks</a></li>
+    <li><a href="#fallos">4 fallos de un agente</a></li>
   </ol>
 </nav>
 
@@ -560,6 +569,254 @@ description: Crea posts de LinkedIn con mi formato ganador. Usar cuando pida un 
       <div class="prompt">Usa el agente newsjacking con [tema]</div></div>
     <div class="tarjeta verde"><h4>Afínalo</h4><p>El bucle de mejora de las skills aplica igual.</p></div>
   </div>
+</section>
+
+<section id="paralelo">
+  <h2>Subagentes en paralelo</h2>
+  <p class="intro">«Subagente» es como Claude llama a los agentes. El agente principal es el generalista: el chat o la terminal donde envías tu primer mensaje. Todos los demás son subagentes, así que ya trabajabas con ellos sin saberlo. Lo nuevo es el concepto de subagentes en paralelo.</p>
+  <div class="tarjeta"><h4>Qué es un subagente en paralelo</h4>
+    <p>Un trozo aislado de la tarea, cortado aparte, con su propio contexto limpio. Solo te devuelve la conclusión, no el proceso.</p></div>
+  <h3>Cuándo usarlo: escribir un post a partir de 5 competidores</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Sin dividir</h4>
+      <p>Lees tú los 5 perfiles, tomas notas, comparas y luego escribes, todo en una sola conversación. Esa conversación se llena de ruido (los 5 perfiles enteros) antes de llegar al post.</p></div>
+    <div class="tarjeta"><h4>Dividido en subagentes</h4>
+      <p>Un subagente investiga a cada competidor y devuelve un resumen de 5 líneas. Tu conversación principal nunca ve los perfiles completos, solo los 5 resúmenes, y con eso escribes.</p></div>
+  </div>
+  <div class="tarjeta verde"><h4>Lo que cruza la frontera es el resumen, no el trabajo</h4>
+    <p>Dividir en bloques es identificar la parte que genera ruido (leer, buscar, comparar, repetir) y aislarla en su propio contexto, para que tu conversación principal reciba solo la conclusión.</p></div>
+  <h3>Cuándo no dividir</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Tarea corta</h4>
+      <p>Si no genera ruido, trocearla añade una vuelta extra sin ganar nada.</p></div>
+    <div class="tarjeta"><h4>Necesitas ver el proceso</h4>
+      <p>Quieres el paso a paso, no solo el resultado: un subagente oculta el cómo y entrega solo el resumen.</p></div>
+    <div class="tarjeta"><h4>Pasos muy encadenados</h4>
+      <p>Cada paso depende del anterior de forma fina y conversacional: dividirlo rompe el hilo, que solo se sostiene hablando seguido.</p></div>
+  </div>
+  <h3>Por qué usar subagentes</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. El contexto se llena de ruido</h4>
+      <p>Si lees 40 archivos o 5 perfiles directamente en tu conversación, esa lectura se queda ahí para siempre. Con un subagente solo te llega el resumen y tu conversación se queda limpia.</p></div>
+    <div class="tarjeta"><h4>2. Consistencia al repetir la misma operación</h4>
+      <p>Si puntúas 10 titulares seguidos en la misma conversación, el criterio se desvía poco a poco: el mensaje 7 ya no juzga igual que el 1. Cada subagente arranca en blanco: mismo rasero las 10 veces.</p></div>
+    <div class="tarjeta"><h4>3. Una segunda opinión de verdad</h4>
+      <p>Si tú mismo escribiste algo, revisarlo en la misma conversación no es objetivo. Un subagente que nunca te vio escribirlo, sí lo es.</p></div>
+    <div class="tarjeta"><h4>4. Paralelismo</h4>
+      <p>Varios subagentes trabajan a la vez sobre partes independientes. Investigar 5 competidores uno detrás de otro es lento; con cinco subagentes en paralelo divides el tiempo entre 5.</p></div>
+  </div>
+  <div class="tarjeta naranja"><h4>El coste: pierdes ver el proceso</h4>
+    <p>Por eso no divides todo, solo el bloque que ensucia o se repite.</p></div>
+</section>
+
+<section id="ejercicio">
+  <h2>Ejercicio: 3 competidores en paralelo</h2>
+  <p class="intro">Ahora ejecutas de verdad lo que acabas de ver, con un resultado que puedes usar hoy, no un ejemplo de juguete. Coge 3 cuentas de tu competencia: las que sigues, las que te dan envidia sana.</p>
+  <div class="tarjeta"><h4>El prompt</h4>
+    <div class="prompt">Investiga a estos 3 competidores en paralelo, uno por subagente: [perfil 1], [perfil 2], [perfil 3].<br>Cada subagente mira sus últimas 10 publicaciones y devuelve máximo 5 líneas: qué tema repiten más, qué formato usan, y un ángulo que NO están tocando.<br>Cuando los tres terminen, compara los resúmenes y dime: qué ángulo se repite en los tres (ese lo evito) y qué hueco dejan los tres sin cubrir (ese es mi próximo post).</div></div>
+  <h3>Por qué esto necesita subagentes y no lo haces a mano</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>A mano</h4>
+      <p>Si lees a los 3 competidores uno detrás de otro, el primero ya te contamina el criterio: sin querer, buscas en el segundo lo mismo que viste en el primero.</p></div>
+    <div class="tarjeta"><h4>Con subagentes</h4>
+      <p>Aislados, cada uno llega limpio a su perfil. No se ven entre ellos hasta que pides la comparación. Y los tres trabajan a la vez, no en fila.</p></div>
+  </div>
+  <div class="tarjeta verde"><h4>Lo que te llevas</h4>
+    <p>No una lista de «esto hacen los demás»: un hueco real, tuyo, para publicar hoy.</p></div>
+</section>
+
+<section id="tres-piezas">
+  <h2>Skill, agente y subagente: tres piezas, tres preguntas</h2>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Skill = CÓMO</h4>
+      <p>Se hace algo. Un proceso documentado.</p></div>
+    <div class="tarjeta"><h4>Agente = QUIÉN</h4>
+      <p>Lo hace. Un rol con espacio propio.</p></div>
+    <div class="tarjeta"><h4>Subagente = DELEGACIÓN</h4>
+      <p>Delegación del agente: hace una tarea y reporta al agente.</p></div>
+  </div>
+  <div class="tarjeta verde destacado">No compiten entre sí. Se combinan.</div>
+  <p>La regla para no liarte: agente y subagente son personas de tu equipo. La skill es el manual que leen.</p>
+  <h3>Dónde vive cada uno</h3>
+<pre>mi-proyecto/
+└── .claude/
+    ├── skills/
+    │   └── post-linkedin/
+    │       └── SKILL.md   ← una skill: un proceso
+    └── agents/
+        └── repurposer.md  ← un subagente: un rol</pre>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>El agente principal no es un archivo</h4>
+      <p>Es tu sesión de Claude, el que dirige.</p></div>
+    <div class="tarjeta"><h4>Todo subagente es un agente</h4>
+      <p>Lo que lo hace «sub» es que trabaja por debajo de otro.</p></div>
+  </div>
+  <div class="tarjeta naranja"><h4>El error más común: crear un subagente para todo</h4>
+    <p>Si la tarea es pequeña y la supervisas en directo, no necesitas agente: pídelo y ya. Los agentes brillan en encargos grandes y delegables. Para lo demás, sobran.</p></div>
+</section>
+
+<section id="decision">
+  <h2>La tabla de decisión</h2>
+  <div class="tabla"><table>
+    <thead><tr><th>Necesitas…</th><th>Usa</th><th>Ejemplo</th></tr></thead>
+    <tbody>
+      <tr><td>Repetir un proceso con consistencia</td><td>Skill</td><td>Tu formato ganador de post</td></tr>
+      <tr><td>Delegar una tarea completa con muchos pasos</td><td>Subagente</td><td>Convertir un vídeo en 5 posts</td></tr>
+      <tr><td>Que Claude toque una herramienta externa</td><td>MCP</td><td>Guardar el calendario en Notion</td></tr>
+      <tr><td>Varias tareas a la vez</td><td>Subagentes en paralelo</td><td>Analizar 3 competidores al mismo tiempo</td></tr>
+      <tr><td>Un proceso que además usa herramientas</td><td>Skill + MCP</td><td>Post con tu formato → publicado en Notion</td></tr>
+      <tr><td>Un rol que ejecuta procesos con herramientas</td><td>Los tres</td><td>El repurposer usa tu skill de posts y guarda en Notion</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="tools-model">
+  <h2>Agentes: tools y model, los dos ajustes opcionales</h2>
+  <p class="intro">Tu agente ya funciona con solo <code>name</code> y <code>description</code>. Pero hay dos ajustes opcionales que separan un agente que «va» de uno bien construido. Los dos van en la cabecera y los dos son una línea.</p>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4><code>tools</code>: qué puede tocar</h4>
+      <p>Por defecto, un agente hereda todas las herramientas: leer, escribir, borrar, ejecutar. A veces es demasiado.</p><p>Uno que solo investiga y te da un informe no necesita escribir ni borrar: si no puede escribir, no puede romper nada. Le das solo lo que su trabajo pide.</p><p>Es la versión práctica de «cada agente hace UNA cosa»: no solo enfocas lo que hace, enfocas lo que puede hacer.</p><p>Si omites <code>tools</code>, hereda todo. Lo pones cuando quieres límites.</p></div>
+    <div class="tarjeta"><h4><code>model</code>: con qué corre</h4>
+      <p>No toda tarea necesita el modelo más potente. Clasificar, ordenar o resumir algo simple corre igual de bien con uno más rápido y barato. Lo asignas por agente.</p><p>Opciones: <code>haiku</code> (rápido y económico), <code>sonnet</code> (equilibrado), <code>opus</code> (el más capaz). Si no pones nada, usa el mismo modelo que tu conversación principal.</p><p>Regla simple: tareas mecánicas → modelo ligero; tareas de criterio → el potente.</p></div>
+  </div>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Solo <code>tools</code></h4>
+      <pre>---
+name: investigador
+description: Investiga a la competencia y devuelve un informe. Solo lee.
+tools: Read, Grep, Glob
+---</pre><p>El investigador puede leer y buscar, y nada más.</p></div>
+    <div class="tarjeta"><h4>Con <code>tools</code> y <code>model</code></h4>
+      <pre>---
+name: investigador
+description: Investiga a la competencia y devuelve un informe. Solo lee.
+tools: Read, Grep, Glob
+model: haiku
+---</pre></div>
+  </div>
+  <div class="tarjeta"><h4>No hace falta que edites el archivo tú</h4>
+    <p>Se lo pides a Claude en lenguaje normal:</p><div class="prompt">Ajusta mi agente investigador: que solo pueda leer y buscar (nada de escribir ni borrar) y que corra con el modelo Haiku para ahorrar.</div><p>Claude edita la cabecera por ti. Revisa el resultado y listo.</p></div>
+  <div class="tarjeta verde"><h4>Por qué esto importa de verdad</h4>
+    <p>Estos dos campos convierten «un prompt con rol» en un empleado con puesto definido:</p><ul><li><code>tools</code> le da un perímetro: no puede meterse donde no le toca.</li><li><code>model</code> le da un coste: pagas potencia solo donde hace falta.</li></ul><p>Un equipo de 5 agentes donde los 3 mecánicos corren en Haiku sale mucho más barato sin perder calidad donde importa.</p><p>No los necesitas el primer día. Pero con un equipo de varios agentes son la diferencia entre un sistema que controlas y uno que se te va de las manos.</p></div>
+</section>
+
+<section id="errores">
+  <h2>3 errores que arruinan tu primera delegación</h2>
+  <p class="intro">La primera vez que delegas en un agente, casi siempre sale mal, y casi nunca es culpa del agente. Son tres errores, los mismos siempre. Conocerlos de antemano te ahorra el mal trago.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Error 1: delegación vaga</h4>
+      <p>«Organiza mis correos.» «Hazme el contenido de la semana.» Eso no es un encargo, es un deseo.</p><p>El agente hereda exactamente la claridad que le diste, ni más ni menos. Si tu brief es difuso, el resultado es difuso.</p><p><strong>El test:</strong> ¿le podrías pasar ese encargo a un becario que entra hoy, irte y volver a un resultado usable? Si la respuesta es no, escríbelo mejor antes de lanzarlo.</p></div>
+    <div class="tarjeta"><h4>Error 2: saltarte la revisión</h4>
+      <p>Dejar que un agente envíe, borre, publique o pague sin tu visto bueno es la raíz de casi todos los sustos.</p><p>La regla no se negocia: cada encargo termina en «muéstrame antes de que sea definitivo». El agente prepara; tú publicas.</p><p>Déjalo escrito desde el primer mensaje y en tu <code>CLAUDE.md</code>: nunca publicar ni enviar, todo termina en borrador para mi revisión. Un agente que se pasa de la raya una vez te cuesta la confianza entera.</p></div>
+    <div class="tarjeta"><h4>Error 3: automatizar antes de que funcione</h4>
+      <p>Programar una tarea que aún no has visto funcionar ni una vez. Automatizar algo que falla solo multiplica el fallo, ahora en piloto automático.</p><p>El orden correcto:</p><ol><li>Hazlo funcionar una vez, supervisándolo tú.</li><li>Gana confianza: repítelo hasta que salga bien sin sorpresas.</li><li>Entonces automatízalo (eso es la Etapa 5, no antes).</li></ol><p>Nunca programes algo que no hayas visto funcionar con tus propios ojos.</p></div>
+  </div>
+  <div class="tarjeta"><h4>La solución es la misma para los tres</h4>
+    <p>Define bien el alcance. Observa la primera ejecución. Mantén la aprobación final.</p><p>Fíjate en el orden de la última frase: es la lección entera de esta etapa.</p></div>
+  <div class="tarjeta verde destacado">La velocidad viene después de la confianza. Nunca antes.</div>
+</section>
+
+<section id="revisor">
+  <h2>Subagente revisor</h2>
+  <p class="intro">Lo más habitual es pensar un trabajo, crear un agente, delegarle la tarea y asumir que su respuesta es buena; luego la revisas y ves que no. Automatizar es desglosar cada paso que tú haces, y si tú también revisas... ¿por qué no crear un agente revisor?</p>
+  <div class="tarjeta"><h4>Qué hace distinto a este agente</h4>
+    <p>Todos los agentes que has creado hasta ahora producen algo: posts, borradores, briefings. Este no produce nada: audita.</p><p><code>tools: Read, Grep, Glob</code> (sin Write ni Edit)</p><p>Sin Write ni Edit, a propósito. Un revisor que puede corregir deja de ser una segunda opinión y se convierte en autor, y pierdes lo que buscabas: un juicio en frío, en una ventana de contexto nueva. Si no pasa el control, quien debe mejorarlo es el agente que redacta.</p></div>
+  <div class="tarjeta"><h4>Paso 1: pídeselo a Claude, entero</h4>
+    <div class="prompt">Crea un subagente en .claude/agents/revisor.md a nivel de proyecto, con esta estructura:<br>- name: revisor<br>- description: cuándo debo usarlo: cuando le doy el resultado de otro agente o una tarea mía, junto con criterios explícitos, para que lo audite antes de que yo lo revise<br>- tools: solo Read, Grep y Glob (sin Write ni Edit: nunca corrige)<br>En el cuerpo, escribe 4 secciones (IDENTIDAD, TRABAJO, LLAVES y CONDICIÓN DE FIN):<br>IDENTIDAD: es el control de calidad antes de que yo mire nada. No busca quedar bien: busca encontrar lo que falla. Si todo cumple, lo dice también, sin inflarlo.<br>TRABAJO: cuando le doy un resultado y una lista de criterios, compara el resultado contra cada criterio uno a uno, marca CUMPLE / NO CUMPLE / DUDOSO con el motivo citando la parte exacta que falla, nunca corrige ni reescribe nada, y si no le doy criterios explícitos, para y me pregunta cuáles usar en vez de inventarlos.<br>LLAVES: solo puede leer el resultado y los criterios. Nunca escribe, edita, publica ni corrige nada.<br>CONDICIÓN DE FIN: un veredicto, APRUEBA o RECHAZA, más la tabla de criterios con su resultado y motivo, y luego para.<br>Enséñame el archivo completo antes de darlo por bueno.</div></div>
+  <h3>Paso 2: dale criterios de verdad, no «revisa si está bien»</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Criterios malos</h4>
+      <p>«Revisa que el post esté bien escrito.»</p><p>«Revisa si está bien.» es una descripción vaga. Este es el paso que decide si el revisor sirve o es decoración.</p></div>
+    <div class="tarjeta"><h4>Criterios que funcionan</h4>
+      <p>Específicos, verificables, sacados de lo que ya usas (VOICE.md, el checklist de una misión, las reglas de un hook):</p><ol><li>No usa ninguna palabra de la lista prohibida en VOICE.md</li><li>Tiene un gancho en la primera línea, no una introducción</li><li>Cierra con una pregunta o una idea, no con «espero que os sirva»</li><li>Menos de 150 palabras</li></ol></div>
+  </div>
+  <div class="tarjeta"><h4>Paso 3: encadénalo al agente que ya produce</h4>
+    <p>Aquí está el ahorro real. En vez de revisar tú cada resultado, encadenas los dos encargos en uno:</p><div class="prompt">Usa el agente redactor con el briefing de hoy. Cuando termine, pasa el resultado al agente revisor con estos criterios: [pega tus criterios]. Enséñame solo el veredicto final y, si RECHAZA, pasa el resultado al primer agente para que lo reescriba.</div></div>
+  <h3>Paso 4: ejecútalo con un resultado real y calibra</h3>
+  <p>Lánzalo sobre algo que ya produjiste esta etapa (un post del repurposer, un borrador del gestor de comunidad) y compara su veredicto con tu propio criterio:</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>¿Aprobó algo que tú habrías rechazado?</h4>
+      <p>Tus criterios son más laxos de lo que crees: afínalos.</p></div>
+    <div class="tarjeta"><h4>¿Rechazó algo que para ti estaba bien?</h4>
+      <p>El criterio está mal escrito o falta contexto: dale un ejemplo de lo que sí pasa.</p></div>
+    <div class="tarjeta"><h4>¿Coincidisteis?</h4>
+      <p>Puedes confiarle la primera pasada la próxima vez.</p></div>
+  </div>
+  <div class="tarjeta"><h4>Mejora el loop</h4>
+    <p>Hazlo a tu manera: el agente puede aprobar o rechazar, o puntuar sobre 10 y que solo lo que pasa el 8 siga adelante.</p><p>Incluye mejoras: cada feedback del revisor se anota en el lugar adecuado para que el proceso no repita el mismo error (un documento de memoria previo o la propia memoria del agente).</p></div>
+  <div class="tarjeta naranja"><h4>La regla que no se negocia</h4>
+    <p>Un revisor con Write o Edit deja de ser un revisor: es un segundo redactor con otro nombre. En cuanto reescribe, tu única fuente de verdad vuelve a ser una sola voz. La razón de tener dos agentes distintos (uno que produce, uno que audita) es que no compartan el mismo contexto de lo escrito.</p></div>
+</section>
+
+<section id="hooks">
+  <h2>Hooks: el portero de tus agentes</h2>
+  <p class="intro">Los agentes van rápido. A veces demasiado. Un hook es una regla diminuta que se dispara antes de que una herramienta se ejecute (antes de un comando, un borrado, una edición) y decide si eso puede pasar o no. Es el portero de tus agentes: el agente dice «quiero ejecutar esto» y el hook responde «enséñame el DNI primero».</p>
+  <div class="tarjeta naranja"><h4>La lección de seguridad más importante de toda la etapa</h4>
+    <p>«El agente me borró el proyecto» es una frase que dices una vez en la vida, y solo si te saltaste esta lección.</p></div>
+  <h3>Cómo es por dentro</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Qué lo forma</h4>
+      <ul><li>Una carpeta con el script en <code>.claude/hooks/</code>.</li><li>El ajuste añadido al archivo <code>settings.json</code>.</li></ul><p>Un hook tiene tres partes: el evento (cuándo se dispara), el matcher (qué herramienta vigila) y la acción (qué hace).</p></div>
+    <div class="tarjeta"><h4>Dónde lo pones</h4>
+      <p><code>settings.json</code> en el proyecto: solo ese proyecto (se sube a git, lo hereda tu equipo).</p></div>
+  </div>
+<pre class="esquema">{
+  "hooks": {
+    "PreToolUse": [        ← evento: antes de usar una herramienta
+      {
+        "matcher": "Bash", ← vigila los comandos de terminal
+        "hooks": [
+          { "type": "command", "command": "..." }   ← qué comprueba
+        ]
+      }
+    ]
+  }
+}</pre>
+  <div class="tarjeta"><h4>Cómo montar uno sin escribir código</h4>
+    <p>No necesitas programar nada. Los hooks viven en <code>.claude/settings.json</code>. Se lo pides a Claude:</p><div class="prompt">Usando el evento PostCompact, puedes programar un hook que vuelva a leer archivos críticos (como tu CLAUDE.md, guías de estilo o arquitectura) inmediatamente después de que el contexto se comprima, garantizando que la IA nunca pierda de vista las normas del proyecto.</div><p>Para ver los que tienes activos, escribe <code>/hooks</code> en la terminal.</p></div>
+  <h3>Otras redes que vale la pena instalar esta semana</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Candado de alcance</h4>
+      <p>El agente solo puede tocar archivos dentro de la carpeta del proyecto. Nada de escribir en tu escritorio o en tu carpeta personal. Corta el escenario «el agente decidió ordenarme el ordenador entero».</p></div>
+    <div class="tarjeta"><h4>Modo solo-borrador para agentes de contenido</h4>
+      <p>Bloquea cualquier acción que suene a «enviar», «publicar» o «email». Fuerza a que todo aterrice primero como archivo en <code>contenido/posts/</code>. Tú eres el botón de publicar.</p></div>
+    <div class="tarjeta"><h4>Aprobación antes de commits</h4>
+      <p>Bloquea cualquier <code>git commit</code> sin tu «adelante» explícito. Mantiene tu historial limpio mientras aprendes.</p></div>
+  </div>
+  <h3>Lo que los principiantes hacen mal</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Ningún hook</h4>
+      <p>Dejan un agente corriendo solo por la noche y aprenden por las malas. No seas el caso de aviso.</p></div>
+    <div class="tarjeta"><h4>Demasiados hooks</h4>
+      <p>Cada acción para a pedir permiso y acabas recreando el trabajo lento del que huías. Dos o tres hooks afilados ganan a diez paranoicos. Si apruebas más de 5 cosas por sesión, los tienes demasiado apretados.</p></div>
+    <div class="tarjeta"><h4>Olvidar que existen</h4>
+      <p>Luego se preguntan por qué un agente «no hizo nada»: estaba bloqueado, y el registro lo dice. Escribe <code>/hooks</code> para ver todos los que tienes activos. Cuando algo huela raro, la respuesta está en el log.</p></div>
+    <div class="tarjeta"><h4>Ponerlos solo en un proyecto</h4>
+      <p>Algunos van en tu configuración global (<code>~/.claude/settings.json</code>), no por proyecto. El guardia de <code>rm -rf</code> va a nivel de usuario: olvidarás instalarlo en el proyecto nuevo, y ese es justo el momento del accidente.</p></div>
+  </div>
+  <div class="tarjeta"><h4>Prompts de esta lección</h4>
+    <div class="prompt">/plugin marketplace add anthropics/claude-plugins-official</div><p>Skill: <code>update-config</code></p><div class="prompt">Audita mi .claude/settings.json actual. Lístame cada hook instalado, qué bloquea, y si es de proyecto o de usuario. Márcame los huecos típicos que un principiante suele dejar.</div></div>
+</section>
+
+<section id="fallos">
+  <h2>Los 4 fallos más repetidos de un agente (y su solución)</h2>
+  <p class="intro">Casi todo «mi agente no funciona» es uno de cuatro fallos. Cada uno se arregla en una sección concreta del archivo. Léelo una vez, hazle captura. Recuerda los 4 bloques del archivo: IDENTIDAD, TRABAJO, LLAVES, CONDICIÓN DE FIN. Cada fallo vive en uno.</p>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>1. La voz no suena a ti: arregla IDENTIDAD</h4>
+      <p><strong>Síntoma:</strong> el resultado suena genérico, a IA. Dice «increíble» cinco veces. Podría ser de cualquiera.</p><p><strong>Causa:</strong> la IDENTIDAD es corta, vaga o sin ejemplos reales. «Escribe en mi voz» no le dice nada.</p><p><strong>Arreglo:</strong> 4-6 reglas de voz y pega 2 posts tuyos reales.</p><pre>IDENTIDAD
+Escribe como suenan estos ejemplos: [pega 2 posts].
+Copia el ritmo y la longitud de frase. Nunca uses: [tus tics de IA].</pre></div>
+    <div class="tarjeta"><h4>2. Hizo demasiado: arregla LLAVES y TRABAJO</h4>
+      <p><strong>Síntoma:</strong> le pediste ordenar correos y archivó 40. Le pediste un borrador y lo publicó.</p><p><strong>Causa:</strong> en LLAVES tiene herramientas que no necesita (escribir, borrar, enviar), y en TRABAJO no dice qué NO hacer.</p><p><strong>Arreglo:</strong> recorta <code>tools</code> al mínimo y añade una línea de prohibición.</p><pre>TRABAJO
+... Solo borrador. No envíes, no archives, no borres. No toques nada fuera de contenido/posts/.</pre></div>
+    <div class="tarjeta"><h4>3. Divaga y no acaba: arregla CONDICIÓN DE FIN</h4>
+      <p><strong>Síntoma:</strong> estuvo 20 minutos, quemó tokens y devolvió «consideré tres enfoques…» cuando querías un borrador.</p><p><strong>Causa:</strong> no hay condición de fin, o es vaga («cuando esté bien»).</p><p><strong>Arreglo:</strong> una condición medible, que el agente pueda comprobar.</p><pre>CONDICIÓN DE FIN
+Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resumen de 3 líneas, para. Si pasas de 5 llamadas a herramientas, pregúntame.</pre></div>
+    <div class="tarjeta"><h4>4. Dijo «hecho» pero no pasó nada: verifica contra la carpeta real</h4>
+      <p><strong>Síntoma:</strong> el agente dice que lo logró. Miras la carpeta y está vacía.</p><p><strong>Causa:</strong> un hook lo bloqueó a mitad, o no tiene permiso de escritura, o la ruta que dice no es la que usó.</p><p><strong>Arreglo:</strong> contrasta su informe con la carpeta de verdad y añade esto a la CONDICIÓN DE FIN:</p><div class="prompt">Antes de imprimir el resumen, comprueba que cada archivo existe y dime su tamaño.</div></div>
+  </div>
+  <div class="tarjeta verde"><h4>La meta-lección</h4>
+    <p>Los cuatro son problemas del archivo, no del prompt. Cada arreglo en el archivo se queda para siempre; cada arreglo en el chat se evapora al cerrar la sesión.</p><p>Cuando un agente te sorprenda: abre su <code>.md</code> primero, el chat después.</p></div>
 </section>
 </main>
 </div>
