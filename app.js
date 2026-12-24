@@ -54,6 +54,12 @@ function marcar() {
     const es = !!actual && a.hash === '#' + actual.id;
     a.classList.toggle('activo', es);
     es ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    // mantiene visible en el índice la entrada activa
+    if (es) {
+      const arriba = a.offsetTop, abajo = arriba + a.offsetHeight;
+      if (arriba < nav.scrollTop) nav.scrollTop = arriba - 8;
+      else if (abajo > nav.scrollTop + nav.clientHeight) nav.scrollTop = abajo - nav.clientHeight + 8;
+    }
   });
 }
 addEventListener('scroll', marcar, { passive: true });
