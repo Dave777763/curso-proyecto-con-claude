@@ -41,6 +41,7 @@
     <li><a href="#cierre">Agentes clave a construir</a></li>
     <li><a href="#harness">Harness</a></li>
     <li><a href="#goal">/goal: trabajo autónomo</a></li>
+    <li><a href="#loop">/loop: repetir tareas</a></li>
   </ol>
 </nav>
 
@@ -919,6 +920,71 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
       <div class="prompt">/goal "Revisa todos los artículos en la carpeta /articulos y archiva en /archivo aquellos que tengan más de 6 meses de antigüedad. Para los que queden, actualiza cualquier enlace roto buscando la URL correcta en la documentación actual"</div>
       <p><strong>Por qué funciona:</strong> es una tarea muy larga con muchos archivos. Al haber un modelo evaluador que juzga el resultado, garantizas que se haya revisado todo.</p></div>
   </div>
+</section>
+
+<section id="loop">
+  <h2><code>/loop</code>: repetir algo mientras trabajas</h2>
+  <p class="intro">La tarea programada de la lección anterior corre sin que tengas la sesión abierta. <code>/loop</code> es lo contrario: repite algo mientras trabajas, en la sesión que ya tienes en marcha.</p>
+
+  <h3>Diferencias con otros comandos</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Frente a un prompt normal</h4>
+      <p>El prompt normal es una interacción de ida y vuelta; el <code>/goal</code> es un agente que no se detiene hasta terminar la tarea.</p></div>
+    <div class="tarjeta"><h4><code>/loop</code> frente a <code>/goal</code></h4>
+      <p><code>/loop</code> se basa en intervalos de tiempo (por ejemplo, «revisa esto cada 5 minutos»); <code>/goal</code> se basa en una condición de éxito.</p></div>
+  </div>
+
+  <h3>Qué hace</h3>
+  <div class="tarjeta">
+    <p><code>/loop</code> ejecuta un prompt una y otra vez sin que lo relances a mano. Le das la orden una vez y él la repite al ritmo que le marques.</p></div>
+
+  <h3>Tres formas de usarlo, según lo que le pases</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Intervalo + prompt</h4>
+      <div class="prompt">/loop 5m revisa si el deploy terminó</div>
+      <p>Corre en horario fijo, cada 5 minutos.</p></div>
+    <div class="tarjeta"><h4>Solo el prompt</h4>
+      <div class="prompt">/loop revisa si CI pasó</div>
+      <p>Claude elige el intervalo solo, según lo que ve.</p></div>
+    <div class="tarjeta"><h4>Nada</h4>
+      <div class="prompt">/loop</div>
+      <p>Corre su tarea de mantenimiento por defecto, la almacenada en <code>.claude/loop.md</code>.</p></div>
+  </div>
+
+  <h3>Con intervalo fijo o con ritmo libre</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Con intervalo fijo</h4>
+      <p>Le pones cada cuánto y qué hacer:</p>
+      <div class="prompt">/loop 10m revisa mis menciones en redes y avísame solo si hay algo que necesite respuesta hoy</div>
+      <p>Unidades: <code>s</code> (segundos), <code>m</code> (minutos), <code>h</code> (horas), <code>d</code> (días). El intervalo puede ir delante (<code>10m ...</code>) o detrás (<code>... cada 2 horas</code>).</p></div>
+    <div class="tarjeta"><h4>Que Claude elija el ritmo</h4>
+      <p>Sin intervalo, Claude decide cuánto esperar entre vueltas según lo que observa: cortos mientras hay movimiento, largos cuando todo está tranquilo.</p>
+      <div class="prompt">/loop vigila si llegan comentarios nuevos a mi último post y resúmemelos cuando haya 3 o más</div>
+      <p>Útil cuando no sabes cada cuánto va a pasar algo: Claude se autorregula.</p></div>
+  </div>
+
+  <h3>Cómo se para</h3>
+  <div class="tarjeta">
+    <p>Mientras espera la siguiente vuelta, pulsa Esc. Eso cancela la próxima ejecución y el loop no vuelve a dispararse.</p></div>
+  <div class="tarjeta amarillo"><h4>Dos cosas más que conviene saber</h4>
+    <ul>
+      <li>El loop caduca solo a los 7 días: no se queda corriendo para siempre por olvido.</li>
+      <li>Solo funciona con la sesión abierta: si cierras la terminal, deja de dispararse.</li>
+    </ul></div>
+
+  <h3><code>/loop</code> o tarea programada: cuál usar</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Tarea programada (lección anterior)</h4>
+      <p>Corre sin sesión abierta: la local con tu máquina encendida, la Routine en la nube incluso con el portátil cerrado. Para lo que debe pasar sí o sí: tu briefing del lunes, tu reporting semanal.</p></div>
+    <div class="tarjeta"><h4><code>/loop</code></h4>
+      <p>Corre solo mientras trabajas, en tu sesión. Para vigilar algo en directo esta tarde: unas menciones, unos comentarios, un proceso largo.</p></div>
+  </div>
+  <div class="tarjeta verde"><h4>Regla simple</h4>
+    <p>Si tiene que pasar sin ti delante, es tarea programada. Si es para acompañarte mientras haces otra cosa, es <code>/loop</code>.</p></div>
+
+  <h3>Prompt para probarlo ahora</h3>
+  <div class="prompt">/loop 15m dime si ha entrado algún comentario o mensaje nuevo que necesite mi respuesta, y si no hay nada, dilo en una línea</div>
+  <p>Déjalo correr un par de vueltas y luego páralo con Esc. Ya sabes usar las dos velocidades de la automatización.</p>
 </section>
 </main>
 </div>
