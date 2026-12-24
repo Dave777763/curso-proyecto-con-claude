@@ -40,6 +40,7 @@
     <li><a href="#fallos">4 fallos de un agente</a></li>
     <li><a href="#cierre">Agentes clave a construir</a></li>
     <li><a href="#harness">Harness</a></li>
+    <li><a href="#goal">/goal: trabajo autónomo</a></li>
   </ol>
 </nav>
 
@@ -875,6 +876,49 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
   <div class="tarjeta naranja"><h4>Ojo</h4><p>Aquí hace falta conocimiento técnico, de ingeniería y de programación.</p></div>
   <div class="tarjeta"><h4>Para subir de nivel sin meterte tanto en un harness propio</h4>
     <p>Valora los «Dynamic workflows»: Claude escribe su propio harness.</p></div>
+</section>
+
+<section id="goal">
+  <h2><code>/goal</code>: trabajo autónomo hasta cumplir una meta</h2>
+  <p class="intro"><code>/goal</code> es un comando relativamente nuevo de Claude Code que fuerza una forma de trabajo autónomo en los agentes. Lo pones y empieza un flujo agente autónomo en el que no tienes que aprobar ninguna decisión hasta que el agente termine.</p>
+
+  <h3>Cómo funciona</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Un proceso iterativo</h4>
+      <p>Al activar un <code>/goal</code>, Claude Code repite:</p>
+      <ol><li>Planificar</li><li>Ejecutar</li><li>Observar</li><li>Ajustar</li></ol></div>
+    <div class="tarjeta"><h4>El modelo evaluador</h4>
+      <p>Introduce un modelo evaluador, un árbol de decisión:</p>
+      <p><strong>¿Objetivo conseguido?</strong><br>SÍ = fin.<br>NO = siguiente turno.</p></div>
+  </div>
+
+  <h3>En la práctica</h3>
+  <div class="tarjeta">
+    <p>De forma habitual das un prompt y obtienes respuestas: es una conversación y trabajas con tareas pequeñas.</p>
+    <p>Con <code>/goal</code> hablamos de una tarea grande con un objetivo verificable. El agente no se detiene hasta terminar la tarea.</p></div>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>La sintaxis</h4>
+      <div class="prompt">/goal &lt;condición_de_éxito_verificable&gt;</div></div>
+    <div class="tarjeta"><h4>Añade un límite</h4>
+      <p>Para evitar un consumo desmedido:</p>
+      <div class="prompt">/goal &lt;condición_de_éxito_verificable&gt;, «detente después de 20 turnos o detente tras 5 intentos»</div>
+      <p>O por consumo de tokens: «<code>--tokens 250K</code>»</p></div>
+  </div>
+  <div class="tarjeta"><h4>Seguir y detener</h4>
+    <p>Con el agente trabajando, escribe <code>/goal</code> sin nada detrás: te dice cuánto tiempo lleva, cuántos turnos han pasado y los tokens gastados.</p>
+    <p>Para detener la tarea: <code>/goal clear</code> o Ctrl + C.</p></div>
+  <div class="tarjeta naranja"><h4>Superimportante</h4>
+    <p>La meta debe ser verificable y concreta. Si Claude no puede ver el resultado y demostrarlo, será un consumo de tokens absurdo.</p></div>
+
+  <h3>Ejemplos de uso efectivos</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Ejemplo 1: analizar 100 comentarios</h4>
+      <div class="prompt">/goal "Utiliza el skill reddit-fetch para analizar los 100 comentarios en r/marketing sobre herramientas de IA en 2026. Crea una tabla comparativa en tendencias.md con los 10 puntos de dolor más comunes y sus sentimientos asociados"</div>
+      <p><strong>Por qué funciona:</strong> si le pides que analice sin más, suele traer resultados de 5 o 10 búsquedas; así garantizas una tarea larga de 100. Con números, este comando es muy efectivo.</p></div>
+    <div class="tarjeta"><h4>Ejemplo 2: archivar y reparar enlaces</h4>
+      <div class="prompt">/goal "Revisa todos los artículos en la carpeta /articulos y archiva en /archivo aquellos que tengan más de 6 meses de antigüedad. Para los que queden, actualiza cualquier enlace roto buscando la URL correcta en la documentación actual"</div>
+      <p><strong>Por qué funciona:</strong> es una tarea muy larga con muchos archivos. Al haber un modelo evaluador que juzga el resultado, garantizas que se haya revisado todo.</p></div>
+  </div>
 </section>
 </main>
 </div>
