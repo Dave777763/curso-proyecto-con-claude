@@ -39,6 +39,7 @@
     <li><a href="#hooks">Hooks</a></li>
     <li><a href="#fallos">4 fallos de un agente</a></li>
     <li><a href="#cierre">Agentes clave a construir</a></li>
+    <li><a href="#harness">Harness</a></li>
   </ol>
 </nav>
 
@@ -842,6 +843,38 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
     <p>Tu puesto cambió en esta etapa. Ya no ejecutas cada tarea: apruebas temas, das direcciones, tomas la decisión final.</p>
     <p>El cuello de botella ya no es tu tiempo produciendo. Es tu criterio decidiendo.</p>
     <p>Ese cuello de botella es el bueno. Es el que tiene un director.</p></div>
+</section>
+
+<section id="harness">
+  <h2>Harness: la capa que convierte un modelo en agente</h2>
+  <p class="intro">El término harness es muy popular cuando hablamos de agentes de IA. Aquí vemos qué es y lo aterrizamos a nuestro caso de uso con Claude Code.</p>
+  <div class="tarjeta verde"><h4>¿Qué es un harness?</h4>
+    <p>Es la capa que envuelve al modelo y lo convierte en agente: el bucle de razonamiento-acción, las herramientas que puede usar, el contexto que recibe y los permisos que tiene.</p></div>
+
+  <h3>El harness alrededor del modelo</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Context Injection</h4><p>Prompts, memoria, skills, conversación.</p></div>
+    <div class="tarjeta"><h4>Control</h4><p>Compactación, orquestación, ralph loops.</p></div>
+    <div class="tarjeta amarillo"><h4>Model</h4><p>Razona → decide.</p></div>
+    <div class="tarjeta"><h4>Action</h4><p>Llama a bash, herramientas, MCPs. Los resultados vuelven al contexto.</p></div>
+    <div class="tarjeta"><h4>Persist</h4><p>Filesystem, git, archivos de progreso (el modelo escribe y lee).</p></div>
+    <div class="tarjeta"><h4>Observe &amp; Verify</h4><p>Capturas del navegador, resultados de tests, logs.</p></div>
+  </div>
+
+  <h3>Harness en la práctica</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Claude Code ya es un harness</h4><p>No tienes que construir uno para empezar.</p></div>
+    <div class="tarjeta"><h4>Hermes y OpenClaw</h4><p>Son harness de código abierto.</p></div>
+    <div class="tarjeta"><h4>A medida</h4><p>Se pueden construir harness con código y ad hoc a partir de estándares como el Agent SDK.</p></div>
+  </div>
+
+  <h3>¿Necesito un harness propio?</h3>
+  <div class="tarjeta">
+    <p>La mayoría de los «necesito un harness» se resuelve con una skill bien escrita más un subagente.</p>
+    <p>El SDK entra cuando necesitas que corra sin ti: programado, con UI propia o expuesto a un cliente.</p></div>
+  <div class="tarjeta naranja"><h4>Ojo</h4><p>Aquí hace falta conocimiento técnico, de ingeniería y de programación.</p></div>
+  <div class="tarjeta"><h4>Para subir de nivel sin meterte tanto en un harness propio</h4>
+    <p>Valora los «Dynamic workflows»: Claude escribe su propio harness.</p></div>
 </section>
 </main>
 </div>
