@@ -41,6 +41,7 @@
     <li><a href="#cierre">Agentes clave a construir</a></li>
     <li><a href="#harness">Harness</a></li>
     <li><a href="#goal">/goal: trabajo autónomo</a></li>
+    <li><a href="#automatizacion">Automatización programada</a></li>
     <li><a href="#loop">/loop: repetir tareas</a></li>
   </ol>
 </nav>
@@ -920,6 +921,58 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
       <div class="prompt">/goal "Revisa todos los artículos en la carpeta /articulos y archiva en /archivo aquellos que tengan más de 6 meses de antigüedad. Para los que queden, actualiza cualquier enlace roto buscando la URL correcta en la documentación actual"</div>
       <p><strong>Por qué funciona:</strong> es una tarea muy larga con muchos archivos. Al haber un modelo evaluador que juzga el resultado, garantizas que se haya revisado todo.</p></div>
   </div>
+</section>
+
+<section id="automatizacion">
+  <h2>Automatización programada: un encargo con horario</h2>
+  <p class="intro">Una automatización programada es un encargo con horario: «cada lunes a las 9, haz esto». Se configura una vez y corre sola desde entonces. No hace falta escribir código: se pide igual que todo lo demás, en una frase.</p>
+
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Paso 1: elige la tarea</h4>
+      <p>La de tu lista corta de la lección anterior. Para el ejemplo, la investigación semanal: cada lunes, tendencias del sector y novedades de la competencia, con el resultado en un briefing en un archivo.</p>
+      <p>Empieza por una tarea de solo lectura como esta: sin riesgo, resultado visible.</p></div>
+    <div class="tarjeta"><h4>Paso 2: prográmala</h4>
+      <p>En Claude Code:</p>
+      <div class="prompt">Quiero programar una tarea recurrente: cada lunes a las 8:00, [CONTENIDO], [MODELO], [Entorno Local].</div>
+      <p>Claude configura la programación y te confirma cuándo correrá.</p></div>
+  </div>
+
+  <h3>Dónde corre: dos opciones, elige según tu caso</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Tarea local (app de escritorio)</h4>
+      <p>Corre en tu máquina y accede a tus carpetas de verdad (<code>material/</code>, <code>contenido/</code>). Necesita el ordenador encendido a esa hora.</p>
+      <p>Para tareas que leen y escriben tus carpetas locales es el camino simple: empieza por ahí.</p></div>
+    <div class="tarjeta"><h4>Routine en la nube (<code>/schedule</code>)</h4>
+      <p>Corre en los servidores de Anthropic aunque el portátil esté cerrado. Trabaja sobre tu proyecto en GitHub, que subiste en la Etapa 3.</p></div>
+  </div>
+
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Paso 3: no esperes al lunes, prueba ahora</h4>
+      <p>Antes de fiarte del horario, verifica el contenido del encargo:</p>
+      <div class="prompt">Ejecuta ahora mismo la tarea del briefing semanal, como si fuera lunes.</div>
+      <p>Revisa el archivo que genera: ¿el briefing es útil o es relleno? Afina las instrucciones ahora: es la versión que va a correr sola las próximas 52 semanas.</p></div>
+    <div class="tarjeta"><h4>Paso 4: verifica el primer ciclo real</h4>
+      <p>El lunes siguiente, comprueba dos cosas:</p>
+      <ul>
+        <li>El archivo apareció en <code>contenido/briefings/</code> sin que hicieras nada.</li>
+        <li>La calidad se mantiene respecto a tu prueba manual.</li>
+      </ul>
+      <p>Dos lunes seguidos funcionando = automatización en producción.</p></div>
+  </div>
+
+  <h3>Las 3 reglas de toda tarea programada</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. El resultado siempre queda escrito</h4>
+      <p>Cada ejecución deja un archivo con fecha. Si algo falla, se ve.</p></div>
+    <div class="tarjeta"><h4>2. Instrucciones cerradas</h4>
+      <p>Nada de «busca cosas interesantes». La tarea corre sin ti para resolver ambigüedades.</p></div>
+    <div class="tarjeta"><h4>3. Revisión semanal de 5 minutos</h4>
+      <p>La automatización trabaja; tú supervisas. Si dos semanas seguidas el resultado flojea, las instrucciones necesitan el bucle de mejora.</p></div>
+  </div>
+
+  <div class="tarjeta verde"><h4>Lo que acabas de cambiar</h4>
+    <p>Hasta hoy, tu sistema esperaba órdenes. Desde hoy, una parte trabaja por calendario.</p>
+    <p>Siguiente paso: no una tarea suelta, sino el pipeline entero.</p></div>
 </section>
 
 <section id="loop">
