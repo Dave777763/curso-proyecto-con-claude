@@ -45,6 +45,7 @@
     <li><a href="#etapa5">Etapa 5: automatizar</a></li>
     <li><a href="#que-automatizar">Qué automatizar</a></li>
     <li><a href="#automatizacion">Automatización programada</a></li>
+    <li><a href="#disparadores">Disparadores y programación</a></li>
   </ol>
 </nav>
 
@@ -1118,6 +1119,41 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
     <p>Siguiente paso: no una tarea suelta, sino el pipeline entero.</p></div>
 </section>
 
+
+<section id="disparadores">
+  <h2>Disparadores y formas de programar tareas</h2>
+  <p class="intro">Los dos tipos principales de disparadores para automatizar tareas y las tres formas de programarlas dentro de Claude.</p>
+
+  <h3>Tipos de disparadores</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Cron (por horario)</h4>
+      <p>La tarea se ejecuta automáticamente al llegar una fecha u hora específica: cada día, semana o mes. Permite lanzar skills, workflows, MCPs, agentes o acciones simples como resumir tus correos.</p></div>
+    <div class="tarjeta"><h4>Webhook (por evento)</h4>
+      <p>Funciona como una «oreja» activa 24/7 esperando que ocurra una acción concreta (por ejemplo, que alguien se suscriba). Al detectarla, dispara la automatización.</p></div>
+  </div>
+
+  <h3>Las 3 formas de programar tareas en Claude</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Característica</th><th>Cloud</th><th>Desktop</th><th><code>/loop</code></th></tr></thead>
+    <tbody>
+      <tr><td>Dónde se ejecuta</td><td>Nube de Anthropic</td><td>Tu máquina</td><td>Tu máquina</td></tr>
+      <tr><td>Requiere equipo encendido</td><td>No</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Requiere sesión abierta</td><td>No</td><td>No</td><td>Sí</td></tr>
+      <tr><td>Persiste tras reinicios</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+      <tr><td>Acceso a archivos locales</td><td>No (clon nuevo)</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Intervalo mínimo</td><td>1 hora</td><td>1 minuto</td><td>1 minuto</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Cloud</h4>
+      <p>Sirve para tareas que deben correr de forma independiente, sin depender de que tu computadora esté encendida.</p></div>
+    <div class="tarjeta"><h4>Desktop</h4>
+      <p>La opción inicial más sencilla para automatizaciones locales persistentes en tu propia máquina.</p></div>
+    <div class="tarjeta"><h4><code>/loop</code></h4>
+      <p>Ideal para tareas temporales y muy cortas, mientras tienes la sesión abierta.</p></div>
+  </div>
+</section>
 </main>
 </div>
 <script src="app.js"></script>
