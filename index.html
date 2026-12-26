@@ -46,6 +46,7 @@
     <li><a href="#que-automatizar">Qué automatizar</a></li>
     <li><a href="#automatizacion">Automatización programada</a></li>
     <li><a href="#disparadores">Disparadores y programación</a></li>
+    <li><a href="#rutinas-github">/schedule + GitHub</a></li>
   </ol>
 </nav>
 
@@ -1153,6 +1154,38 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
     <div class="tarjeta"><h4><code>/loop</code></h4>
       <p>Ideal para tareas temporales y muy cortas, mientras tienes la sesión abierta.</p></div>
   </div>
+</section>
+
+<section id="rutinas-github">
+  <h2><code>/schedule</code> + GitHub: rutinas con guía</h2>
+  <p class="intro">Vamos a meter dentro de las rutinas un repositorio de GitHub. Una rutina que se ejecuta en la nube no tiene acceso a tu local, así que no puede usar la información que tienes ahí. Para eso se conecta GitHub.</p>
+
+  <h3>Por qué conectar GitHub a una rutina: tres motivos</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. Darle contexto de un proyecto</h4>
+      <p>La ventana para configurar una rutina es pequeña y limitada. Si tu proyecto es más complejo, quieres que la rutina beba de todo ese contexto.</p>
+      <p>Si además quieres guardar información en el repo, mejorarlo o añadir cualquier cosa, el proyecto tiene que estar en GitHub.</p></div>
+    <div class="tarjeta"><h4>2. Ejecutar código</h4>
+      <p>Si hay algún script dentro de tu rutina o de tus tareas, necesitas que esté almacenado en GitHub.</p></div>
+    <div class="tarjeta"><h4>3. Conexión por API o webhook</h4>
+      <p>A veces la rutina necesita una conexión vía API o vía webhook. En ese caso, sí o sí, también tienes que irte a GitHub.</p></div>
+  </div>
+
+  <h3>Paso 1: crea el repositorio</h3>
+  <p>Si ya tienes un repo porque hiciste las partes anteriores y tu proyecto está en la nube, ideal: puedes tirar desde ahí. O crea uno exclusivo para la rutina que vayas a hacer.</p>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Desde GitHub</h4>
+      <p>Dale a crear un repositorio y ponle un nombre. Si tiene tu información y no quieres preocuparte, déjalo privado. Dale a crear repositorio.</p></div>
+    <div class="tarjeta"><h4>Desde Claude</h4>
+      <p>Con el MCP de GitHub conectado, pídele:</p>
+      <div class="prompt">créame un repo nuevo, llámalo con este nombre y ponlo en privado</div></div>
+  </div>
+
+  <h3>Paso 2: ábrelo en Claude Code</h3>
+  <div class="tarjeta">
+    <p>Con el repositorio creado, ábrelo directamente desde Claude Code para trabajar en él: en una sesión nueva, en desktop o en la aplicación del navegador.</p>
+    <p>Lo habitual es trabajar en local y abrir una carpeta de tu espacio de trabajo. Aquí eliges la nube, el entorno default, y dentro de ahí el repo que acabas de crear (en el ejemplo, <code>email partnership</code>).</p>
+    <p>Desde ahí creas la base de trabajo con un prompt que lleve toda la información.</p></div>
 </section>
 </main>
 </div>
