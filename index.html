@@ -48,6 +48,7 @@
     <li><a href="#disparadores">Disparadores y programación</a></li>
     <li><a href="#rutinas-github">/schedule + GitHub</a></li>
     <li><a href="#agentes-personales">Agentes personales 24/7</a></li>
+    <li><a href="#prompting-video">Prompting para vídeo</a></li>
   </ol>
 </nav>
 
@@ -1253,6 +1254,50 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
     <div class="tarjeta verde"><h4>En tu día a día</h4>
       <p>Chat, luego tu ecosistema en Claude Code o Antigravity (tu propio harness, con control, rutinas y acciones lanzadas por ti), y ahora agentes personales y autónomos 24/7 por WhatsApp o Telegram. Os invito a probarlas.</p></div>
   </div>
+</section>
+
+<section id="prompting-video">
+  <h2>Prompting para vídeo</h2>
+  <p class="intro">El secreto no es escribir más: tú cuentas la idea en lenguaje natural y un asistente experto la traduce al idioma del modelo de vídeo.</p>
+
+  <h3>Cada modelo habla su idioma</h3>
+  <div class="tabla"><table>
+    <thead><tr><th>Modelo</th><th>En qué se fija más</th></tr></thead>
+    <tbody>
+      <tr><td>Runway</td><td>Estilo y planos de cámara</td></tr>
+      <tr><td>Kling</td><td>Movimientos de cámara</td></tr>
+      <tr><td>Luma</td><td>Coherencia entre frames</td></tr>
+      <tr><td>Veo 3.1</td><td>Entiende mejor las historias</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Los 3 pasos</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. Consigue la documentación oficial</h4>
+      <p>Busca «[nombre del modelo] documentation» y copia las URLs de las guías. Comprueba que el dominio sea del dueño del modelo (para Veo, Google) y que la página tenga información real.</p></div>
+    <div class="tarjeta"><h4>2. Crea un asistente experto por modelo</h4>
+      <p>En Gemini (Gem), ChatGPT (GPT, dejando activa solo la búsqueda web) o Grok (Proyecto). Añade la documentación por URL, mejor que en PDF, para que consulte la versión actual. Usa un modelo razonador.</p></div>
+    <div class="tarjeta"><h4>3. Úsalo e itera</h4>
+      <p>Cuéntale tu idea sin tecnicismos, pega el prompt que te devuelve en la herramienta de vídeo y repite hasta que quede como quieres.</p></div>
+  </div>
+
+  <h3>Instrucciones para el asistente</h3>
+  <p>Punto de partida; cámbialas según tus necesidades.</p>
+  <div class="prompt">Eres un experto en escribir prompts para [nombre del modelo: Veo 3.1 / Runway / Luma / Kling]. Tu única fuente de verdad es la documentación oficial que tienes en tus fuentes. Consúltala siempre antes de responder. Yo te cuento una idea de vídeo en lenguaje natural. Tú la conviertes en un prompt optimizado para este modelo: estructura, planos de cámara, movimiento, estilo visual, iluminación, duración y limitaciones del modelo. Usa términos técnicos de cine cuando ayuden (plano cenital, POV, travelling...). Si falta algo importante en mi idea, pregúntamelo antes de escribir el prompt. Devuélveme solo el prompt final, listo para copiar, y una línea explicando qué decisiones técnicas has tomado.</div>
+
+  <h3>Tu petición</h3>
+  <div class="prompt">Quiero un vídeo de [tu idea en una frase: quién, dónde, qué hace, qué ambiente].</div>
+
+  <h3>Antes y después</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Prompt directo</h4>
+      <p>Un vídeo correcto, pero genérico.</p></div>
+    <div class="tarjeta verde"><h4>Misma idea, con el asistente</h4>
+      <p>Desarrolla mucho más el contenido sin que escribas nada extra y le pone nombre a lo que no sabes nombrar: seguir al sujeto lo tradujo como toma POV.</p></div>
+  </div>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://klingai.com/" target="_blank" rel="noopener">Kling AI</a> · <a href="https://lumalabs.ai/dream-machine" target="_blank" rel="noopener">Luma Dream Machine</a> · <a href="https://runwayml.com/" target="_blank" rel="noopener">Runway</a> · <a href="https://deepmind.google/technologies/veo/" target="_blank" rel="noopener">Veo (Google DeepMind)</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://grok.x.ai/" target="_blank" rel="noopener">Grok</a></p>
 </section>
 </main>
 </div>
