@@ -47,6 +47,7 @@
     <li><a href="#automatizacion">Automatización programada</a></li>
     <li><a href="#disparadores">Disparadores y programación</a></li>
     <li><a href="#rutinas-github">/schedule + GitHub</a></li>
+    <li><a href="#agentes-personales">Agentes personales 24/7</a></li>
   </ol>
 </nav>
 
@@ -1186,6 +1187,72 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
     <p>Con el repositorio creado, ábrelo directamente desde Claude Code para trabajar en él: en una sesión nueva, en desktop o en la aplicación del navegador.</p>
     <p>Lo habitual es trabajar en local y abrir una carpeta de tu espacio de trabajo. Aquí eliges la nube, el entorno default, y dentro de ahí el repo que acabas de crear (en el ejemplo, <code>email partnership</code>).</p>
     <p>Desde ahí creas la base de trabajo con un prompt que lleve toda la información.</p></div>
+</section>
+
+<section id="agentes-personales">
+  <h2>Agentes personales para el día a día 24/7</h2>
+  <p class="intro">En esta lección vemos algo diferente: el salto de los asistentes de IA a los agentes de IA. Hasta ahora, dentro del ecosistema de Claude, hemos construido nuestro propio harness. Ahora viene un tercer salto.</p>
+
+  <h3>Los tres saltos</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. Chat genérico de IA</h4>
+      <p>Un LLM al que le hablas. Las herramientas típicas que todo el mundo utiliza.</p></div>
+    <div class="tarjeta"><h4>2. Tu propio harness (Claude Code)</h4>
+      <p>Construyes tu propio ecosistema: herramientas, memoria, proyecto. Tienes el control y lanzas tareas acotadas con un comando.</p>
+      <p>Pero siempre depende de que tú la lances.</p></div>
+    <div class="tarjeta verde"><h4>3. Agentes de IA con total autonomía</h4>
+      <p>Algo que no depende de ti. Agentes personales 24/7 a los que se lo pides por WhatsApp, Telegram o similares, y se encargan de inicio a fin.</p></div>
+  </div>
+
+  <h3>¿Claude o agente personal? No es excluyente</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Claude: tu operativa diaria de trabajo</h4>
+      <p>Montas tu propio sistema de trabajo personalizado: abres el ordenador, te pones a trabajar y vas pidiendo cosas. Lo activas tú.</p>
+      <p>Por eso mi sistema de contenido sigue en Claude. Pero algo tan simple como un recordatorio de contestar a X personas no tiene tanto sentido dejarlo ahí, porque depende de que yo lo active.</p></div>
+    <div class="tarjeta"><h4>Agente personal: delegas de inicio a fin</h4>
+      <p>Envías un mensaje y sabes que lo que pides no es una cosa de trabajo profundo, sino algo que delegas por completo: reservar en un restaurante, poner quejas, hacer solicitudes.</p>
+      <p>Anthropic no está pensado para esa autonomía total: alojar agentes en la nube exige un servidor, hacer llamadas y que la infraestructura no dependa de tu local.</p></div>
+  </div>
+  <div class="tarjeta verde"><h4>La clave</h4>
+    <p>Entender para qué sirve una y para qué sirve la otra.</p></div>
+
+  <h3>Ejemplo en directo: Instinct + Substack</h3>
+  <div class="tarjeta"><h4>La prueba</h4>
+    <p>Pide por mensaje:</p>
+    <div class="prompt">programa en Substack para dentro de 5 minutos un post que ponga esto, pon lo bonito y deja una foto de la propia aplicación</div>
+    <p>El agente confirmó la prueba y la programó. En Substack apareció en «cosas programadas» con el texto y una imagen: hizo lo que prometió. Quedó como solo para suscriptores de pago (se podría cambiar). Se eliminó el post para que no se publicara.</p></div>
+  <h3>Dos niveles de profundidad</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Agente personal</h4>
+      <p>Se me pasa algo por la cabeza, se lo envío y de un mensaje lo tengo hecho. Me quita el retrabajo.</p></div>
+    <div class="tarjeta"><h4>Tu sistema en Claude</h4>
+      <p>Publico un vídeo en YouTube, se transcribe, saca los pilares de contenido y los ángulos, usa mi voz, genera imágenes, monta la newsletter y la programa.</p></div>
+  </div>
+  <p>Una cosa no sustituye a la otra: cambia la profundidad.</p>
+
+  <h3>El ecosistema de agentes personales</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Instinct</h4>
+      <p>Pensado para nivel super personal; no hay que configurar nada. Todo empieza enviando un WhatsApp y vas configurando desde ahí.</p>
+      <p>Seguridad: no le das acceso a tus cuentas desde el chat; te abre una página donde pones tus claves.</p>
+      <p>Es gratuita, pero necesitas que te inviten (si insistes, a veces te dejan entrar).</p></div>
+    <div class="tarjeta"><h4>Grogbot, Hermesbot y Dots (de ChatGPT)</h4>
+      <p>El mismo concepto, pero orquestado dentro del sistema: una persona que orquesta varios bots que tú vas construyendo y que se comunican entre ellos.</p>
+      <p>Cada bot sería un harness de Claude Code, como un proyecto independiente.</p>
+      <p>A día de hoy sale caro: lo alojas tú y pagas el modelo que quieras. Dots se valora entre 200 y 500 dólares según la suscripción; no es para usuarios básicos.</p></div>
+    <div class="tarjeta"><h4>Hue</h4>
+      <p>Viene de la empresa de Manus, que forma parte del ecosistema de Meta. Hace lo mismo: un asistente de gestión personal que te reserva los vuelos, gestiona tu email, etc.</p></div>
+  </div>
+
+  <h3>El mapa: cómo cambia el ecosistema</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Antes</h4>
+      <p>Las herramientas típicas de chat, un salto de autonomía con Cowork o Work, y las aplicaciones donde construyes tu propio harness con control y muchas palancas.</p></div>
+    <div class="tarjeta"><h4>Ahora</h4>
+      <p>Al usuario le queda solo la aplicación, que decide si usa Work o no, para que haya que configurar menos. La pata de los GPTs desaparece (solo eran memoria dentro del chat, sin ejecutar acciones) y nace un pilar nuevo: un agente que sí hace y ejecuta cosas.</p></div>
+    <div class="tarjeta verde"><h4>En tu día a día</h4>
+      <p>Chat, luego tu ecosistema en Claude Code o Antigravity (tu propio harness, con control, rutinas y acciones lanzadas por ti), y ahora agentes personales y autónomos 24/7 por WhatsApp o Telegram. Os invito a probarlas.</p></div>
+  </div>
 </section>
 </main>
 </div>
