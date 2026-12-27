@@ -61,6 +61,7 @@
     <li><a href="#modelo-tu-cara">Modelo con tu cara</a></li>
     <li><a href="#avatares-heygen">Avatares con HeyGen</a></li>
     <li><a href="#branding">Branding con IA</a></li>
+    <li><a href="#hyperframes">HyperFrames y Open Design</a></li>
   </ol>
 </nav>
 
@@ -2039,6 +2040,94 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble</a> · <a href="https://www.behance.net/" target="_blank" rel="noopener">Behance</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a> · <a href="https://coolors.co/" target="_blank" rel="noopener">Coolors</a> · <a href="https://color.adobe.com/" target="_blank" rel="noopener">Adobe Color</a> · <a href="https://www.dondominio.com/" target="_blank" rel="noopener">DonDominio</a> · <a href="https://lmarena.ai/" target="_blank" rel="noopener">LM Arena</a> · <a href="https://www.kittl.com/" target="_blank" rel="noopener">Kittl</a> · <a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> · <a href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw</a></p>
+</section>
+
+<section id="hyperframes">
+  <h2>Vídeos desde texto: HyperFrames y Open Design</h2>
+  <p><a href="https://www.youtube.com/watch?v=zm9I69VUWOQ" target="_blank" rel="noopener">Ver el vídeo: Vídeos con IA sin suscripciones, el flujo profesional que uso (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Genera vídeos de producto, de software, de tu empresa o b-rolls para YouTube desde un prompt de texto con HyperFrames, el framework de HeyGen. Funciona con Codex, Claude Code, Claude Design, Gemini CLI y más (15 disponibles). Aquí se usa con Open Design y Gemini CLI, sin suscripciones de pago.</p>
+
+  <h3>Paso 1: instala Open Design</h3>
+  <p>Es casi un calco de Claude Design, pero open source: lo descargas, lo ejecutas en tu ordenador y no pagas por usarlo.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Entra en el repositorio de GitHub. El README tiene ejemplos de prompts y de sistemas de diseño.</li>
+      <li>En Releases → Assets, descarga el archivo para tu equipo (Mac o Windows; en el Mac del vídeo, el <code>.dmg</code> de 64 bits).</li>
+      <li>Ábrelo, instálalo (en Mac, arrastra la app a Aplicaciones) y ejecútalo.</li>
+    </ol>
+    <p>Trae modelos de imagen y vídeo integrados (solo falta tu API key) y también de audio (MiniMax).</p>
+  </div>
+
+  <h3>Paso 2: conecta la IA por detrás</h3>
+  <p>En Ajustes eliges quién hace el trabajo: la API de Anthropic u OpenAI (con tu API key, consume créditos) o una CLI instalada en tu terminal. En el vídeo, Gemini CLI, por su cuota gratuita con una cuenta de Gmail.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Busca «Gemini CLI» y copia el comando de instalación (empieza por <code>npm install</code>).</li>
+      <li>Pégalo en la terminal y espera a que termine.</li>
+      <li>Escribe <code>gemini</code> para iniciarla y <code>/help</code> para ver los comandos.</li>
+      <li>Escribe <code>/auth</code>, elige la primera opción e inicia sesión con tu Gmail en el navegador.</li>
+      <li>En Open Design, selecciona Gemini CLI (ya aparece en color) y el modelo: Gemini 2.5 Pro o 2.5 Flash, los únicos de la cuota gratuita.</li>
+    </ol>
+  </div>
+  <div class="tarjeta"><h4>HyperFrames</h4>
+    <p>Open Design ya trae la skill, no hace falta instalarla. Con otra CLI, instálala desde el repositorio de HeyGen; su web tiene documentación, ejemplos, prompts y buenas prácticas.</p></div>
+
+  <h3>Paso 3: tu primer vídeo</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>En Open Design → Vídeo → Nuevo vídeo, ponle un título.</li>
+      <li>Elige HyperFrames/HTML, la proporción (16:9) y la duración (de 5 a 30 segundos).</li>
+      <li>En el chat, cuenta qué quieres. Ejemplo del vídeo: estilo Apple, minimalista, con capturas de la interfaz de Claude y los logos de Claude y Canva.</li>
+      <li>No genera imágenes: dale tú los logos y capturas.</li>
+      <li>Contesta sus preguntas sobre escenas y estilo.</li>
+      <li>Al terminar tienes un MP4. El visor integrado falla mucho: ábrelo en grande con el botón de arriba a la derecha.</li>
+    </ol>
+  </div>
+  <p>La primera prueba sale correcta pero simple, y obliga a buscar los logos y perfeccionar el prompt a mano. Para eso son los dos trucos siguientes.</p>
+
+  <h3>El truco: un proyecto de ChatGPT que escribe tus prompts</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>En la documentación de HyperFrames, mira Showcases: algunos se instalan como plantilla y otros traen el prompt.</li>
+      <li>Copia los prompts de ejemplo en un <code>.txt</code> y súbelo a un proyecto de ChatGPT.</li>
+      <li>Añade un <code>design.md</code> con tu estilo: tipografía, colores y fondo. Puedes sacar una base de getdesign.md.</li>
+      <li>Pega las instrucciones de abajo en el proyecto.</li>
+      <li>Pasa tu prompt vago por el proyecto y copia el resultado en Open Design.</li>
+    </ol>
+  </div>
+  <div class="prompt">Te voy a dar una idea de vídeo. Primero aplica la estructura y el formato de los prompts de ejemplo; segundo, adapta el estilo al de design.md; tercero, devuélveme solo el prompt listo para copiar y pegar, sin contexto ni explicaciones.</div>
+
+  <h3>Detalles útiles</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Duración</h4><p>La del proyecto vale para todos sus vídeos. Para más largos, crea otro.</p></div>
+    <div class="tarjeta"><h4>Ritmo y cambios</h4><p>Pide que sea muy animado, más lento o con más transiciones. También puedes corregir con texto: «pon el logo con bordes redondeados».</p></div>
+    <div class="tarjeta"><h4>Chats y diseños</h4><p>Puedes abrir varios chats en un proyecto. Hay sistemas de diseño ya hechos (Cursor, NVIDIA...) como referencia; revísalos, algunos son muy feos.</p></div>
+  </div>
+
+  <h3>Paso 4: conecta una API de logos (Brandfetch)</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Regístrate en Brandfetch para desarrolladores (cuota gratuita) y entra en Logo API.</li>
+      <li>Copia el ejemplo de código de la solicitud y tu client ID.</li>
+      <li>En Open Design pide un vídeo con logos usando esa API y dale la documentación.</li>
+      <li>Responde sus preguntas e incluye el client ID y el ejemplo en la información adicional.</li>
+    </ol>
+    <p>En el vídeo falló el primer logo (NotebookLM; salió el de Google), pero los demás se descargaron solos.</p>
+  </div>
+
+  <h3>El flujo profesional de la autora</h3>
+  <div class="tarjeta verde">
+    <ol>
+      <li>Sube su vídeo y lo transcribe con Whisper, dentro de flujos montados con Claude Code.</li>
+      <li>El análisis busca errores, repeticiones y silencios, y los corta.</li>
+      <li>Elige qué bloques de la transcripción serán b-rolls.</li>
+      <li>Claude Code redacta un borrador de cada b-roll; ella lo corrige y lo genera.</li>
+      <li>Lleva el vídeo limpio y los b-rolls al editor para los últimos retoques.</li>
+    </ol>
+  </div>
+
+  <h3>Recursos</h3>
+  <p><a href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">Open Design (GitHub)</a> · <a href="https://open-design.ai/es/" target="_blank" rel="noopener">Open Design (descarga)</a> · <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames (repositorio)</a> · <a href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">HyperFrames (web y docs)</a> · <a href="https://geminicli.com/" target="_blank" rel="noopener">Gemini CLI</a> · <a href="https://brandfetch.com/developers" target="_blank" rel="noopener">Brandfetch para desarrolladores</a> · <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
