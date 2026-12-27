@@ -55,6 +55,7 @@
     <li><a href="#realismo-imagenes">Realismo en imágenes</a></li>
     <li><a href="#hiperrealismo-video">Hiperrealismo en vídeo</a></li>
     <li><a href="#fotografia-producto">Fotografía de producto</a></li>
+    <li><a href="#influencer-ia">Influencer con IA</a></li>
   </ol>
 </nav>
 
@@ -1648,6 +1649,69 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://www.weavy.ai/" target="_blank" rel="noopener">Weavy</a> · <a href="https://www.freepik.com/" target="_blank" rel="noopener">Freepik</a> · <a href="https://www.flora.ai/" target="_blank" rel="noopener">Flora</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></p>
+</section>
+
+<section id="influencer-ia">
+  <h2>Crea un influencer con IA</h2>
+  <p><a href="https://www.youtube.com/watch?v=mGHGYPjb61s" target="_blank" rel="noopener">Ver el vídeo: Creé un Influencer IA y parece real, tutorial paso a paso (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Un flujo de 4 pasos (modelo base, system prompt, contenido lifestyle y vídeo) para crear una influencer hiperrealista que represente una marca y haga crecer una audiencia, con un proceso que puedes delegar.</p>
+  <div class="tarjeta verde"><h4>La clave</h4>
+    <p>Más que el prompting, importa una imagen fuente sólida y muy realista. Si no lo es, ni la animación ni el escalado la salvan.</p></div>
+
+  <h3>Paso 1: el modelo base</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Opción A: desde un prompt</h4>
+      <p>Describe cómo quieres a tu influencer en Gemini con Nano Banana Pro. Después, paso esencial: pasa la imagen por un Gem con parámetros de realismo (ver <a href="#realismo-imagenes">Realismo en imágenes</a>) para ganar textura e imperfecciones.</p></div>
+    <div class="tarjeta"><h4>Opción B: desde una referencia</h4>
+      <p>Sube una imagen de inspiración al Gem de realismo, aunque sea borrosa, y pídele que aplique sus parámetros. Toma el estilo, no la cara: no conviertas a una persona real en tu influencer sin su permiso.</p></div>
+  </div>
+  <p>En el mismo chat, pide más ángulos (perfil, el otro perfil, picado, contrapicado), uno a uno o en un grid de 3x3. Así defines bien pañuelo, ojos, pendientes, pelo y pecas.</p>
+  <div class="prompt">Crea un grid de 3x3 con la misma persona, con la misma ropa y los mismos rasgos, desde distintos ángulos: frente, perfil izquierdo, perfil derecho, tres cuartos, picado y contrapicado.</div>
+
+  <h3>Paso 2: el system prompt de tu influencer</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Abre un chat nuevo con un modelo razonador y multimodal (en Gemini, el Pro).</li>
+      <li>Sube todas las imágenes del modelo y pide un análisis visual muy detallado.</li>
+      <li>Guarda el resultado en un archivo <code>.md</code> o <code>.txt</code>: sin estilos, el modelo lo procesa mejor.</li>
+      <li>Crea un asistente (Gem, GPT o proyecto de Claude o Grok) con el nombre de tu influencer (en el vídeo, Alice).</li>
+      <li>En las instrucciones, hazlo especialista en transformación de prompts y pide respuestas directas, listas para copiar.</li>
+      <li>En el conocimiento, sube el análisis y, si harás vídeo, una guía de prompting del modelo (por ejemplo, Veo 3.1).</li>
+    </ol>
+  </div>
+  <p>Prompts de partida; adáptalos. El de análisis:</p>
+  <div class="prompt">Analiza de forma visual y muy detallada a la persona de estas imágenes: forma de la cara, ojos, mirada, nariz, boca, sonrisa, piel y marcas; pelo (textura, color, estilo, volumen y densidad); expresión, lenguaje corporal y vestimenta. El resultado debe servir para recrearla de forma consistente y darle personalidad.</div>
+  <p>Instrucciones del asistente:</p>
+  <div class="prompt">Eres especialista en transformación de prompts. Adapta cada petición a la herramienta que te indique usando los documentos de tu conocimiento, y mantén siempre los rasgos de la influencer descritos en el análisis. Sé directo y conciso: devuelve solo el prompt final, listo para copiar, sin texto antes ni después.</div>
+
+  <h3>Paso 3: contenido lifestyle</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Sube la imagen base a Nano Banana Pro y pide al asistente el prompt de la escena (plano medio, sudadera, junto a un coche gris...).</li>
+      <li>Piensa en escenas, no en fotos sueltas: de lejos, de cerca, mirando al horizonte, dentro del coche, como harías en la vida real.</li>
+      <li>Busca referencias en Instagram o Pinterest (un estilo natural y orgánico) y pide el prompt para meter a tu modelo en esa escena.</li>
+      <li>Guarda todo en una pizarra (Miro, Excalidraw...) para ver la vida de tu influencer y mantener la consistencia.</li>
+    </ol>
+  </div>
+
+  <h3>Paso 4: dale vida con vídeo</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Desde una imagen</h4>
+      <p>Sube el frame inicial y pide al asistente un prompt para Veo 3.1. Úsalo en Flow o en otra suite.</p></div>
+    <div class="tarjeta"><h4>Frame inicial y final</h4>
+      <p>Sube las dos imágenes y pide el prompt. En el vídeo se usa Higgsfield.</p></div>
+    <div class="tarjeta"><h4>Cuida el coste</h4>
+      <p>Kling 2.6 da muy buenos resultados a partir de una imagen y es mucho más barato.</p></div>
+  </div>
+  <div class="prompt">Con la guía de Veo 3.1 y el análisis de la modelo, usa la imagen que subo como frame inicial: la cámara gira sobre sí misma mostrando el paisaje mientras ella mira ligeramente a los lados, apreciando la montaña.</div>
+  <div class="tarjeta amarillo"><h4>Lee el prompt antes de generar</h4>
+    <p>El asistente puede añadir cosas que sobran (por ejemplo, rasgos de la cara en una toma donde no se ve) y confundir al modelo. Bórralas.</p></div>
+
+  <h3>Mantén el flujo</h3>
+  <p>Publica vídeos e imágenes, sigue las tendencias de la red que elijas y recréalas con tu influencer según tu objetivo.</p>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://labs.google.com/" target="_blank" rel="noopener">Google Flow (Labs)</a> · <a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> · <a href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></p>
 </section>
 </main>
 </div>
