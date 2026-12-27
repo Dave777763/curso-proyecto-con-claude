@@ -50,6 +50,7 @@
     <li><a href="#agentes-personales">Agentes personales 24/7</a></li>
     <li><a href="#prompting-video">Prompting para vídeo</a></li>
     <li><a href="#veo-formatos">Veo 3.1: 5 formatos virales</a></li>
+    <li><a href="#personajes-consistentes">Personajes consistentes</a></li>
   </ol>
 </nav>
 
@@ -1345,6 +1346,73 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://labs.google.com/" target="_blank" rel="noopener">Google Flow (Labs)</a> · <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> · <a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a></p>
+</section>
+
+<section id="personajes-consistentes">
+  <h2>Personajes consistentes: anuncios UGC con una foto</h2>
+  <p class="intro">Con una sola foto puedes crear un anuncio vertical completo en menos de 20 minutos, sin rodajes ni equipo. El personaje y el producto se mantienen iguales aunque cambien la ropa, los gestos, el plano y el fondo.</p>
+  <p><a href="https://www.youtube.com/watch?v=SsEZ1NbPHsg" target="_blank" rel="noopener">Ver el vídeo: Este truco de IA te da Personaje Consistente en ADS al instante (YouTube)</a></p>
+
+  <h3>Parte 1: el personaje y sus variaciones</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. Crea el personaje</h4>
+      <p>En Google AI Studio con Nano Banana, en 9:16 (16:9 si lo quieres horizontal). Pide, por ejemplo, una mujer en su casa, en un entorno natural, e indica el tipo de plano. El prompt puede ir en cualquier idioma. También sirven Midjourney o ChatGPT.</p></div>
+    <div class="tarjeta"><h4>¿No te sale bien?</h4>
+      <p>Parte de una imagen hecha: en HeyGen (cuenta gratuita) entra en Avatares → avatares públicos → UGC, descarga el que te sirva y llévalo a AI Studio como base para tus ediciones.</p></div>
+  </div>
+
+  <h3>Variaciones con prompts pequeños</h3>
+  <div class="prompt">Mantén la consistencia de la vestimenta. Plano medio de la mujer en una cocina.</div>
+  <div class="prompt">Mantén a la mujer y su ropa. Ahora está en el jardín con su mascota. Cambia el plano a un ángulo más picado.</div>
+
+  <div class="tarjeta"><h4>Variaciones más profesionales: un GPT</h4>
+    <p>Usa <a href="https://chatgpt.com/g/g-68e7e13fdba08191b4cb9669ca013555-product-ad-variation-prompt-generator" target="_blank" rel="noopener">Product Ad Variation Prompt Generator</a>: sube la imagen del personaje, di qué enfoque quieres y copia en AI Studio los prompts que te genera. Abre un chat nuevo en AI Studio para cada uno.</p></div>
+
+  <h3>Añade el producto</h3>
+  <div class="prompt">Introduce el producto de la segunda imagen en la mano de la mujer de la primera, mostrándolo a cámara como en un anuncio UGC natural.</div>
+  <div class="tarjeta amarillo"><h4>Un chat nuevo por cada producto</h4>
+    <p>Si no, el modelo arrastra el histórico del producto anterior y el resultado empeora. Al terminar ya tienes tu frame inicial (personaje) y tu frame final (personaje con producto).</p></div>
+
+  <h3>Parte 2: del frame al vídeo (Flow)</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Crea un proyecto nuevo y, en la configuración, elige vídeo vertical.</li>
+      <li>Usa la calidad más básica para gastar menos créditos (con Google Pro hay un mes de créditos gratis para probar).</li>
+      <li>Sube el frame inicial y el final y ajústalos a vertical.</li>
+      <li>En el prompt, describe lo que ocurre entre uno y otro. Así controlas el vídeo y mantienes la consistencia.</li>
+    </ol>
+    <p>Son unos 3 minutos por vídeo UGC.</p>
+  </div>
+
+  <h3>Guiones con UGC Script Studio</h3>
+  <p>Sube la imagen a <a href="https://chatgpt.com/g/g-68cacc43d960819180e01a12e94d78a8-ugc-script-studio" target="_blank" rel="noopener">UGC Script Studio</a>, pide 10 guiones, itera («quiero que enseñe el producto, se lo tome y luego lo guarde en una mesita») y te los divide en bloques que son los prompts para Flow.</p>
+  <div class="prompt">Con la imagen que te adjunto, dame 10 guiones UGC de 10 segundos para anunciar [producto]. Divídelos en bloques listos para usar como prompt de Veo 3.1, con frame inicial y frame final.</div>
+
+  <div class="tarjeta"><h4>Idioma y acento</h4>
+    <p>El español de Veo tiene cierto acento latino. Si buscas español de España, genera el vídeo y luego clona la voz con una herramienta como ElevenLabs.</p></div>
+
+  <h3>Parte 3: alarga el anuncio</h3>
+  <p>Para iterar sobre un vídeo, pulsa el botón de reutilizar y cambia el prompt. Para alargarlo, abre el constructor de escenas y pulsa añadir.</p>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Ampliar</h4>
+      <p>Continúa desde donde terminó: el último frame pasa a ser el inicial del siguiente, sin capturas de pantalla.</p></div>
+    <div class="tarjeta"><h4>Ir a</h4>
+      <p>Cambia de escena: puedes poner frame inicial y final nuevos, y cambiar el plano y el ángulo como en una producción real.</p></div>
+  </div>
+  <div class="prompt">Amplía el vídeo: la mujer enseña las pastillas a cámara.</div>
+  <p>Puedes ampliarlo tantas veces como quieras, cambiando planos y manteniendo personaje, escena y producto.</p>
+
+  <h3>Consejos</h3>
+  <div class="tarjeta verde">
+    <ul>
+      <li>Usa luz natural.</li>
+      <li>Busca un estilo UGC realista y juega con la imperfección: así se ve real.</li>
+      <li>La imaginación la pones tú: elige bien el personaje y cómo se integra el producto.</li>
+    </ul>
+  </div>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> · <a href="https://labs.google.com/" target="_blank" rel="noopener">Google Flow (Labs)</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://www.heygen.com/" target="_blank" rel="noopener">HeyGen</a> · <a href="https://www.midjourney.com/" target="_blank" rel="noopener">Midjourney</a> · <a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a></p>
 </section>
 </main>
 </div>
