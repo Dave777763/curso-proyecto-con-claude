@@ -54,6 +54,7 @@
     <li><a href="#videos-largos">Vídeos largos con IA</a></li>
     <li><a href="#realismo-imagenes">Realismo en imágenes</a></li>
     <li><a href="#hiperrealismo-video">Hiperrealismo en vídeo</a></li>
+    <li><a href="#fotografia-producto">Fotografía de producto</a></li>
   </ol>
 </nav>
 
@@ -1589,6 +1590,64 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://klingai.com/" target="_blank" rel="noopener">Kling AI</a></p>
+</section>
+
+<section id="fotografia-producto">
+  <h2>Fotografía de producto: un flujo de trabajo</h2>
+  <p><a href="https://www.youtube.com/watch?v=yeP4uXZPPJY" target="_blank" rel="noopener">Ver el vídeo: Fotos de producto REALISTAS, tutorial completo (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Cómo crear el catálogo de un producto (web, anuncios y redes) a partir de una sola imagen. El ejemplo es una furgoneta camperizada de Volkswagen.</p>
+
+  <h3>Antes de generar: 3 pasos</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>1. Audiencia y uso real</h4>
+      <p>Edad, género o ingresos no te dicen qué imagen crear. Busca referencias en Pinterest y mira lo intangible que se compra: libertad, autonomía, tranquilidad. Define audiencia, uso y sensación.</p></div>
+    <div class="tarjeta"><h4>2. Mensaje y estilo</h4>
+      <p>Vende el beneficio, no las características: Apple vende recuerdos, no píxeles; Airbnb, la experiencia de llegar, no 52 m². Aquí: tu viaje con la casa detrás, con luz natural y cálida y escenas reales con personas.</p></div>
+    <div class="tarjeta"><h4>3. Monta el flujo</h4>
+      <p>En Weavy (120 créditos gratis para probar), Freepik Spaces o Flora: una pizarra donde generas e iteras todo. Necesitas una imagen real del producto, o un producto ficticio ya creado.</p></div>
+  </div>
+
+  <h3>Creatividad 1: foto de producto profesional</h3>
+  <p>Sube la imagen, añade un nodo de prompt y conéctalos a un nodo de generación con Nano Banana. Palabras clave del vídeo: imagen de producto, elegante, hiperrealista.</p>
+
+  <h3>Creatividad 2: varios ángulos con consistencia</h3>
+  <p>El truco es un prompt que genera muchos prompts.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Un nodo de prompt pide 10 indicaciones en un único párrafo, separadas por puntos.</li>
+      <li>Conéctalo a un LLM (en el vídeo, Gemini 2.0 Flash).</li>
+      <li>Un nodo de texto separa por cada punto y obtienes 10 bloques.</li>
+      <li>Un nodo <em>List</em> te deja elegir cada uno (opción 1, 2, 3...).</li>
+      <li>Conecta cada prompt, con la foto del producto como referencia, a un nodo de Nano Banana.</li>
+    </ol>
+    <p>Para cambiar las 10 a la vez (fondo azul, todo el interior...), edita el prompt de origen y ejecuta el flujo. Para ganar calidad, añade un nodo <em>Upscaler</em> a cada imagen. Nano Banana Pro da más calidad, pero cuesta más créditos.</p>
+  </div>
+  <p>Prompt de partida; adáptalo.</p>
+  <div class="prompt">Tu tarea es crear 10 indicaciones para imágenes de alta calidad del producto de la referencia, cada una con un ángulo o detalle distinto (frontal, lateral, trasera, faros, ruedas, interior...). Mantén el producto idéntico, con luz natural y cálida y estilo fotográfico hiperrealista. Devuelve un único párrafo y termina cada indicación con un punto. No uses puntos dentro de una indicación ni numeres.</div>
+
+  <h3>Creatividad 3: grids y paneles</h3>
+  <p>Una sola imagen con varias dentro (en el vídeo, 9). Usa Nano Banana Pro, que da más precisión, y escala el resultado (Topaz, Crystal...; mira el coste en créditos).</p>
+  <p>Para editar una imagen del panel, saca un nodo nuevo hacia Nano Banana:</p>
+  <div class="prompt">Elimina a la persona de la furgoneta y mantén todo lo demás igual.</div>
+
+  <h3>Creatividad 4: vídeo y cambio de entornos</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Con la misma técnica (prompt y LLM), genera la furgoneta en distintos lugares: sabana, nieve...</li>
+      <li>Anima cada imagen con un nodo de vídeo (Runway, Seedance, Kling, MiniMax...; en el vídeo, Kling 1.6).</li>
+      <li>Crea transiciones con frame inicial y final: empieza en la sabana y termina en la nieve.</li>
+      <li>Junta los clips en un editor.</li>
+    </ol>
+  </div>
+
+  <h3>Creatividad 5: storytelling y lifestyle</h3>
+  <p>Vuelve a Pinterest, elige referencias que encajen con tu mensaje y enlázalas con la imagen del producto. Escribe tú los prompts o pide a un LLM que los genere.</p>
+
+  <div class="tarjeta verde"><h4>Repítelo con otro producto</h4>
+    <p>Todo queda conectado en la pizarra, sin descargar entre pasos. Carga la nueva imagen en el archivo inicial, ejecuta el flujo y descarga tu catálogo.</p></div>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://www.weavy.ai/" target="_blank" rel="noopener">Weavy</a> · <a href="https://www.freepik.com/" target="_blank" rel="noopener">Freepik</a> · <a href="https://www.flora.ai/" target="_blank" rel="noopener">Flora</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></p>
 </section>
 </main>
 </div>
