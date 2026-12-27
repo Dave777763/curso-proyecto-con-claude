@@ -66,6 +66,7 @@
     <li><a href="#instagram-composio">Instagram con Composio</a></li>
     <li><a href="#claude-chrome">Claude in Chrome</a></li>
     <li><a href="#infografias-animadas">Infografías animadas</a></li>
+    <li><a href="#reels-avatares">Reels con avatares</a></li>
   </ol>
 </nav>
 
@@ -2465,6 +2466,77 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Recursos</h3>
   <p><a href="https://www.remotion.dev/" target="_blank" rel="noopener">Remotion</a> · <a href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noopener">Simple Icons</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
+</section>
+
+<section id="reels-avatares">
+  <h2>Reels con avatares orquestados por Claude</h2>
+  <p><a href="https://www.youtube.com/watch?v=24pbd-NsiNw" target="_blank" rel="noopener">Ver el vídeo: Mi flujo para crear reels con IA en 20 min sin saber editar (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Reels de 30 a 40 segundos con un agente (Claude Code, Codex o Antigravity): referencias, guion, voz, personaje, clips y edición. Al final queda todo en una skill para repetirlo.</p>
+
+  <h3>1. Prepara el proyecto</h3>
+  <p>Abre una carpeta nueva en modo código, para trabajar en local. FFmpeg corta audio y vídeo y extrae fotogramas; yt-dlp descarga vídeos y lee sus descripciones.</p>
+  <div class="prompt">En este proyecto vamos a generar reels con IA. Instala FFmpeg y yt-dlp, comprueba que funcionan y documéntalo en el proyecto.</div>
+
+  <h3>2. Conecta los modelos de imagen y vídeo</h3>
+  <p>Por API (fal, Replicate... con la clave en variables de entorno) o por MCP. En el vídeo, Higgsfield por MCP: copia su URL, ve a Conectores → gestionar → añadir, pégala y ponle nombre. Se activa o desactiva desde el + de conectores.</p>
+  <div class="prompt">Documenta que usaremos el MCP de Higgsfield, con GPT Images 2 para imágenes y Seedance 2.0 para vídeo. No uses otro modelo ni gastes créditos sin que yo lo confirme.</div>
+  <p>Seedance es de los más caros; Kling o Veo son alternativas.</p>
+
+  <h3>3. Referencias y guion</h3>
+  <p>No dejes el guion solo en manos del agente: parte de vídeos que ya funcionan.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Instala una extensión de <em>outliers</em> para Instagram desde la Chrome Web Store (hay gratuitas y de pago).</li>
+      <li>En la pestaña de reels de un creador, filtra por más vistas, likes o comentarios (por ejemplo, de los últimos 15 días).</li>
+      <li>Pega la URL del reel en el proyecto: el agente lo descarga, transcribe y desglosa los fotogramas.</li>
+      <li>Recibes una ficha con estructura narrativa, planos, iluminación, localización y gestos. Mejor con varios vídeos, para sacar patrones.</li>
+    </ol>
+  </div>
+  <div class="prompt">Esta es mi idea: [tu aportación de valor]. Usa la estructura del hook y la narrativa de la ficha de referencia y guarda el guion en guiones/, relacionando cada parte con su plano y su tiempo.</div>
+
+  <h3>4. La voz</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Herramientas</h4><p>Fish Audio o ElevenLabs. Elige una voz de la librería (o clona una) y guárdala para que el personaje suene siempre igual.</p></div>
+    <div class="tarjeta"><h4>Realismo</h4><p>Añade etiquetas de silencios y énfasis (Fish Audio las pone solo). Filtra por tu idioma e itera. ElevenLabs V3 es el más expresivo y el más caro.</p></div>
+    <div class="tarjeta"><h4>Si no te sale</h4><p>Graba tu voz y conviértela a la otra, aunque dependerás de grabar audios. La voz debe encajar con el personaje.</p></div>
+  </div>
+  <p>Cuando tengas tu método, conéctalo por API para automatizarlo.</p>
+
+  <h3>5. El personaje consistente</h3>
+  <p>Busca referencias en Pinterest y combina el estilo del formato (fondo, luz, postura), el de una persona de referencia y tu toque propio (pelo, ropa, gorra).</p>
+  <div class="prompt">Con Higgsfield, crea un personaje influido por el estilo de esta imagen y adaptado al formato de la ficha: [descripción]. Genera además una hoja de personaje con ropa, pelo y accesorios, y úsala siempre como referencia en cada imagen.</div>
+
+  <h3>6. Los clips</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Añade tu audio al proyecto.</li>
+      <li>El agente busca los silencios con FFmpeg, corta sin partir palabras, genera un clip por fragmento y los une (en el vídeo, 28 segundos).</li>
+      <li>Revisa la carpeta <code>assets/</code>. Si un fragmento falla, pide que lo regenere y que anote el error.</li>
+    </ol>
+  </div>
+  <div class="prompt">A partir de este audio, fragméntalo por escenas sin cortar palabras, genera el vídeo de cada una con el personaje y únelas. Enséñame antes cuántos clips vas a generar.</div>
+
+  <h3>7. Guárdalo como skill</h3>
+  <p>Con la skill creator (<a href="#skill-creator">cómo instalarla</a>), y documenta cada error nuevo para que no se repita.</p>
+  <div class="prompt">Haz una skill con todo este proceso para repetirlo con el mismo personaje, incluyendo los errores que hemos encontrado y cómo evitarlos.</div>
+
+  <h3>8. Edición final en CapCut</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Sube el vídeo; si el audio suena raro, sube también el audio y comprueba que estén alineados. Corrige palabras.</li>
+      <li>Texto detrás de la persona: duplica la pista, quita el fondo automáticamente y coloca el texto entre las dos capas.</li>
+      <li>Disimula cortes extraños con transiciones, como destellos de luz.</li>
+      <li>Añade imágenes de apoyo y subtítulos automáticos (CapCut o Edits).</li>
+    </ol>
+  </div>
+  <p>Arreglar un pequeño defecto en el editor es mucho más barato que insistir al modelo.</p>
+  <div class="tarjeta naranja"><h4>Con las referencias, con cuidado</h4>
+    <p>Inspírate en el estilo, no copies a un creador. Clona voces o caras solo con permiso de la persona y marca el contenido como generado con IA cuando la red lo pida.</p></div>
+  <div class="tarjeta verde"><h4>La idea final</h4>
+    <p>Si no eres fotógrafo, cineasta o diseñador, más que escribir prompts necesitas aprender a referenciar: de una imagen sacas el estilo y de otra el color.</p></div>
+
+  <h3>Recursos</h3>
+  <p><a href="https://higgsfield.ai/s/higgsfield-mcp-general-yt-lorenabordonaba-ZzwjtV" target="_blank" rel="noopener">Higgsfield MCP</a> · <a href="https://higgsfield.ai/es" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://fish.audio/" target="_blank" rel="noopener">Fish Audio</a> · <a href="https://elevenlabs.io/" target="_blank" rel="noopener">ElevenLabs</a> · <a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
