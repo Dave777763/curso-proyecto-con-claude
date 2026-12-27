@@ -52,6 +52,7 @@
     <li><a href="#veo-formatos">Veo 3.1: 5 formatos virales</a></li>
     <li><a href="#personajes-consistentes">Personajes consistentes</a></li>
     <li><a href="#videos-largos">Vídeos largos con IA</a></li>
+    <li><a href="#realismo-imagenes">Realismo en imágenes</a></li>
   </ol>
 </nav>
 
@@ -1484,6 +1485,47 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://grok.com/" target="_blank" rel="noopener">Grok</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://www.canva.com/" target="_blank" rel="noopener">Canva</a> · <a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a></p>
+</section>
+
+<section id="realismo-imagenes">
+  <h2>Realismo en imágenes</h2>
+  <p><a href="https://www.youtube.com/watch?v=NoLLGU4G6oE" target="_blank" rel="noopener">Ver el vídeo: realismo en imágenes con IA (YouTube)</a></p>
+  <p class="intro">Muchas imágenes de IA parecen falsas no porque la IA sea mala, sino porque son demasiado perfectas. El realismo está en los defectos: un ángulo algo torcido, ruido, grano, ropa tirada o una ventana deformada por la lente.</p>
+  <div class="tarjeta verde"><h4>La clave</h4>
+    <p>No se trata de mejorar la imagen, sino de hacerla menos perfecta de la forma correcta.</p></div>
+
+  <h3>Paso 1: crea tu «asistente iPhone» en Google AI Studio</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Elige un modelo de texto, no uno de imagen, vídeo o audio (en el vídeo, Gemini 3 Pro; también sirve 2.5 Pro). Cuanto mejor razone, mejor interpretará tu idea.</li>
+      <li>Abre <em>System instructions</em>, ponle un título (por ejemplo, «JSON prompt») y pega las instrucciones.</li>
+      <li>En el chat, cuenta tu idea. Lo que no digas, lo inventa, pero con la estética iPhone: cuanto más detalles, más se parecerá a lo que imaginas.</li>
+      <li>Copia el prompt en JSON que te devuelve. Este formato separa la luz, el ángulo y los negativos, y ayuda a repetir siempre la misma estética.</li>
+    </ol>
+  </div>
+  <p>Instrucciones de partida; cámbialas según tus necesidades.</p>
+  <div class="prompt">Eres un asistente especializado en convertir ideas en prompts de imagen con estética de foto casual tomada con un iPhone 16 o 17. Cuando te cuente una idea, devuélveme solo un prompt en formato JSON con estos campos: sujeto, ropa, escenario, ángulo, encuadre, iluminación, imperfecciones y negativos. Incluye defectos creíbles: ligera distorsión de la lente, ruido, grano, encuadre algo torcido y desorden natural. Evita la piel perfecta, la luz de estudio y la composición publicitaria. Si no doy un detalle, invéntalo sin salirte de esta estética.</div>
+  <p>Ejemplo de idea:</p>
+  <div class="prompt">Una chica sentada en un avión con calcetines.</div>
+
+  <h3>Paso 2: genera la imagen</h3>
+  <p>Pega el JSON en Gemini con Nano Banana Pro. También vale otro modelo de imagen, como ChatGPT Images o Seedream. El resultado parece un selfie real, con luz natural y pequeños defectos de lente.</p>
+
+  <h3>Para tener más control</h3>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Mantener y añadir detalles</h4>
+      <p>Vuelve al asistente y pide la misma imagen con lo que faltaba. Copia el nuevo JSON y pégalo en Gemini.</p></div>
+    <div class="tarjeta"><h4>Cambiar una prenda con una foto</h4>
+      <p>Copia la imagen de la prenda, pégala en Gemini y pide el cambio manteniendo todo lo demás igual. Si algo se mueve (en el vídeo, una pierna), vuelve a pedir que lo corrija.</p></div>
+  </div>
+  <div class="prompt">Mantén la sudadera gris, las mallas cortas negras y los calcetines blancos de Nike, y haz que se vea a la chica.</div>
+  <div class="prompt">Cambia la sudadera por la de la imagen que adjunto y mantén la consistencia del resto de la foto.</div>
+
+  <h3>Sirve para</h3>
+  <p>Fotos tuyas realistas, contenido UGC, tu e-commerce o tienda y campañas de marketing.</p>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></p>
 </section>
 </main>
 </div>
