@@ -53,6 +53,7 @@
     <li><a href="#personajes-consistentes">Personajes consistentes</a></li>
     <li><a href="#videos-largos">Vídeos largos con IA</a></li>
     <li><a href="#realismo-imagenes">Realismo en imágenes</a></li>
+    <li><a href="#hiperrealismo-video">Hiperrealismo en vídeo</a></li>
   </ol>
 </nav>
 
@@ -1526,6 +1527,68 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></p>
+</section>
+
+<section id="hiperrealismo-video">
+  <h2>Hiperrealismo en vídeo</h2>
+  <p><a href="https://www.youtube.com/watch?v=-dNygXP3pUg" target="_blank" rel="noopener">Ver el vídeo: hiperrealismo en vídeo con IA (YouTube)</a></p>
+  <p class="intro">El flujo completo para crear vídeos hiperrealistas, de la imagen al movimiento, con dos asistentes: uno mantiene la consistencia de los frames y otro traduce tu idea a lenguaje técnico de cine.</p>
+
+  <h3>Paso 1: crea tu Director de Arte</h3>
+  <p>Es un GPT en ChatGPT o un Gem en Gemini. Se encarga de repetir en cada prompt la luz, la estética, el paisaje y el personaje, para que no tengas que hacerlo tú.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Parte de una imagen, una idea o un texto. Cuanto más detalles, mejor: lo que no dices, la IA lo inventa y cambia entre frames.</li>
+      <li>Pásale una imagen de referencia (en el vídeo, una de Pinterest de una chica en Bali).</li>
+      <li>Revisa los parámetros que extrae: rasgos, vestuario, accesorios, entorno, luz, color, cámara, lente y profundidad de campo.</li>
+      <li>Usa los siguientes planos que te propone para la misma escena.</li>
+    </ol>
+  </div>
+  <p>Instrucciones de partida; cámbialas según tus necesidades.</p>
+  <div class="prompt">Eres mi director de arte. Cuando te dé una imagen de referencia o una idea, extrae y fija estos parámetros: rasgos de la persona, vestuario, accesorios, entorno, luz, color, tipo de cámara, lente y profundidad de campo. Devuélveme un prompt de imagen que los incluya todos y propón otros planos y ángulos de la misma escena, cada uno con su prompt. Mantén los parámetros en todos los prompts salvo que yo te pida cambiarlos.</div>
+
+  <h3>Paso 2: frames iniciales con Nano Banana Pro</h3>
+  <p>Sirve cualquier herramienta de imagen. En el vídeo se usa Higgsfield, que reúne imagen, vídeo y escalado.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Entra en Imagen, elige Nano Banana Pro y revisa la calidad, la proporción y el número de creaciones.</li>
+      <li>Genera de una en una; cuando algo te guste, sube la calidad y la cantidad.</li>
+      <li>Pega el prompt del asistente. Para salir tú, sube tu foto y pide que mantenga tu rostro.</li>
+      <li>Genera los distintos planos de la misma toma. Para cambiar de escena, pide al asistente que recree a la misma persona en otro lugar.</li>
+    </ol>
+  </div>
+
+  <h3>Paso 3: escala las imágenes</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>En Higgsfield</h4>
+      <p>Abre la imagen → Upscaler → escala x2, x3 o x4. La piel se define mucho más y ganas realismo.</p></div>
+    <div class="tarjeta"><h4>Otras opciones</h4>
+      <p>Busca «AI image upscaler» en Google: hay alternativas gratuitas.</p></div>
+    <div class="tarjeta"><h4>Organiza</h4>
+      <p>Crea un proyecto o carpeta por vídeo y guarda dentro todas sus imágenes.</p></div>
+  </div>
+
+  <h3>Paso 4: anima con movimientos de cámara</h3>
+  <p>En Higgsfield puedes usar Cinema Studio, que trae movimientos de cámara listos, o el creador de vídeo genérico, describiendo el movimiento en el prompt.</p>
+  <div class="tabla"><table>
+    <thead><tr><th>Modelo</th><th>Cuándo usarlo</th></tr></thead>
+    <tbody>
+      <tr><td>Kling 2.6</td><td>El que más se usa en el vídeo, con resultados muy buenos. Parte de una imagen.</td></tr>
+      <tr><td>Wan</td><td>Opción económica.</td></tr>
+      <tr><td>Kling 2.5</td><td>También da muy buenos resultados.</td></tr>
+      <tr><td>Veo o Kling O1</td><td>Si quieres frame inicial y frame final.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Truco pro: lenguaje técnico de cine</h3>
+  <p>Con un segundo asistente, subes tu imagen y le pides cómo animarla. Por ejemplo, para una vista aérea tú dirías «la cámara sube»; el asistente lo llama <em>drone reveal</em> (revelado de dron). Copias su prompt, lo pegas y generas.</p>
+  <div class="prompt">Eres un experto en lenguaje audiovisual. Te subo una imagen y te cuento en palabras sencillas cómo quiero animarla. Dime el nombre técnico del movimiento de cámara y dame un prompt de vídeo listo para copiar que lo use.</div>
+
+  <h3>Edición final</h3>
+  <p>Descarga todos los clips, móntalos en cualquier editor y añade música (también puedes usar la del propio creador de vídeo).</p>
+
+  <h3>Herramientas</h3>
+  <p><a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://klingai.com/" target="_blank" rel="noopener">Kling AI</a></p>
 </section>
 </main>
 </div>
