@@ -59,6 +59,7 @@
     <li><a href="#spot-publicitario">Spot publicitario con IA</a></li>
     <li><a href="#movimientos-influencer">Movimientos realistas</a></li>
     <li><a href="#modelo-tu-cara">Modelo con tu cara</a></li>
+    <li><a href="#avatares-heygen">Avatares con HeyGen</a></li>
   </ol>
 </nav>
 
@@ -1871,6 +1872,98 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Recursos</h3>
   <p><a href="https://higgsfield.ai/es" target="_blank" rel="noopener">Higgsfield (Soul 2.0)</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
+</section>
+
+<section id="avatares-heygen">
+  <h2>Avatares con HeyGen</h2>
+  <p><a href="https://www.youtube.com/watch?v=LEvGpuxRLuk" target="_blank" rel="noopener">Ver el vídeo: El sistema que llevó mi avatar IA a 100K vistas (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Cómo crear un avatar de IA, real o ficticio, darle realismo y conseguir que sus vídeos no caigan en el olvido. Todo con herramientas que ya existen y sin código.</p>
+
+  <h3>Por qué un avatar y por qué YouTube</h3>
+  <p>YouTube es la segunda web más usada del mundo: tu contenido orgánico sigue publicado y atrayendo audiencia mucho tiempo. Un avatar resuelve tres barreras:</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>La cara visible</h4>
+      <p>No necesitas encontrar a alguien que quiera grabarse y represente a la empresa durante mucho tiempo.</p></div>
+    <div class="tarjeta"><h4>Medios y tiempo</h4>
+      <p>No necesitas cámara, equipo ni un espacio para grabar.</p></div>
+    <div class="tarjeta"><h4>Qué contar</h4>
+      <p>Con el flujo de investigación y guion dejas de dudar sobre qué publicar.</p></div>
+  </div>
+  <p>El avatar real conecta más (puede ser el CEO o un fundador). El ficticio funciona igual y a veces mejor: un personaje icónico o parecido a tu audiencia.</p>
+
+  <h3>Paso 1: crea el avatar</h3>
+  <div class="tarjeta"><h4>Planes de HeyGen</h4>
+    <ul>
+      <li>El plan gratuito sirve para seguir el tutorial.</li>
+      <li>En el vídeo se usa Creator, unos 25 €/mes (unos 20 con descuento).</li>
+      <li>Los modelos avanzados van limitados por créditos; al agotarse usas otros ilimitados, con algo menos de calidad.</li>
+      <li>Evita los avatares públicos: no es tu imagen y lo puede usar cualquiera.</li>
+    </ul>
+  </div>
+
+  <h3>Avatar ficticio (Gemini y Pinterest)</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Busca en Pinterest el arquetipo (profesor de matemáticas, atención al cliente...) para que tu audiencia se identifique.</li>
+      <li>Sube la imagen a Gemini y pide una descripción precisa; con ella genera una persona nueva, mirando de frente.</li>
+      <li>Empeora la imagen: la piel lisa y los ojos perfectos parecen sintéticos. Mete al personaje en la foto de un setup real.</li>
+      <li>Retoca lo que sobre y genera variaciones: hablando, gesticulando, mirando al ordenador, con otros fondos.</li>
+      <li>Si lleva la marca de agua de Gemini, quítala con un borrador de marcas de agua.</li>
+      <li>En HeyGen: Avatares → Crear avatar. Sube las imágenes (en el vídeo, 4; mejor 10) y ponle nombre, edad y género.</li>
+    </ol>
+  </div>
+  <p>Prompts de partida; adáptalos.</p>
+  <div class="prompt">Actúa como especialista en prompting y describe con alta precisión a la persona de la imagen: vestimenta, estilo, ángulo, iluminación y sombras.</div>
+  <div class="prompt">Coloca a la persona de la primera imagen en el escenario de la segunda y haz que adopte su estilo, su iluminación y sus imperfecciones de calidad.</div>
+
+  <h3>Paso 2: la voz</h3>
+  <p>La voz importa incluso más que el vídeo. Las mejores suenan grabadas: con algo de ruido o algún golpe de micrófono.</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>En HeyGen</h4>
+      <p>Elige una voz de la librería, diséñala con un prompt, clona la tuya o impórtala. Usa modelos como ElevenLabs y Fish.</p></div>
+    <div class="tarjeta"><h4>Con ElevenLabs</h4>
+      <p>La clonación instantánea necesita unos 10 segundos de audio: habla con distintos tonos, como a cámara. Para conectarlo, crea una API key en <em>Developers</em> y pégala en HeyGen.</p></div>
+    <div class="tarjeta verde"><h4>Tu propio audio</h4>
+      <p>Lo que hace la autora: graba el guion (5 o 10 minutos) y lo sube a HeyGen. Es más sencillo, más barato y más creíble.</p></div>
+  </div>
+
+  <h3>Avatar de una persona real</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>La persona debe estar presente, porque hay que verificar su identidad.</li>
+      <li>Aunque te pida grabarte en directo, graba antes un buen vídeo en tu setup y súbelo (<em>Upload</em>, algo escondido, o desde Google Drive).</li>
+      <li>Bastan 15 segundos; la autora ha probado con 4 a 6 minutos. La calidad de entrada marca el resultado.</li>
+      <li>Mira a cámara y gesticula: mira al ordenador, pestañea, tócate el pelo. Si no, solo moverá la boca.</li>
+      <li>Borra los avatares extra que cambien ropa o fondo si se ven falsos.</li>
+      <li>Verifica: pulsa el icono, grábate con la webcam, lee el texto y confirma.</li>
+    </ol>
+  </div>
+
+  <h3>Genera el vídeo</h3>
+  <p>Pulsa «usar en vídeo» y elige <em>Build scene by scene</em>: con un script entero el resultado se aleja de tu estilo. Sube el guion en texto (voz clonada) o tu audio, que se transcribe solo, y genera.</p>
+
+  <h3>Paso 3: que el vídeo no caiga en el olvido</h3>
+  <p>El avatar es solo el presentador: lo que cuenta es el valor del contenido.</p>
+  <div class="rejilla dos">
+    <div class="tarjeta"><h4>Investiga ideas</h4>
+      <p>Usa vidIQ, 1of10 y YouTube. Busca vídeos que rinden por encima de la media de su canal. Explora en ventana privada o con un Gmail solo para ese tema.</p></div>
+    <div class="tarjeta"><h4>Inspírate, no copies</h4>
+      <p>Entiende por qué funcionó y cómo conecta con tu audiencia, tu nicho y los dolores de tu cliente.</p></div>
+    <div class="tarjeta"><h4>Guion con Claude</h4>
+      <p>Pásale la transcripción de un vídeo que funcionó para entender su estructura y su introducción, y adáptala a tu proyecto. La autora usa Claude Code con un agente que da premisa, título, miniaturas y estructura.</p></div>
+    <div class="tarjeta"><h4>Conecta vidIQ (MCP)</h4>
+      <p>Ajustes → Conectores → + → conector personalizado: pega la URL del MCP de vidIQ. Sirve también en ChatGPT u otros agentes. Con plan de pago puedes generar una API key para más acciones.</p></div>
+  </div>
+  <div class="prompt">Busca en vidIQ titulares outlier relacionados con bots de ventas. Propónme cinco títulos en español.</div>
+
+  <h3>Producción y publicación</h3>
+  <p>La única parte manual es editar en CapCut (con un avatar divulgador, casi nada). Descarga, publica y revisa los resultados. En un nivel más avanzado puedes conectar la API de YouTube a Claude o automatizar HeyGen con sus MCP y API.</p>
+
+  <div class="tarjeta amarillo"><h4>Opinión de la autora</h4>
+    <p>Las personas conectan más con una persona real. Pero si tienes barreras, un avatar te deja empezar ya, y puedes cambiar después. El canal creció sin penalización del algoritmo.</p></div>
+
+  <h3>Recursos</h3>
+  <p><a href="https://www.heygen.com/es-mx" target="_blank" rel="noopener">HeyGen</a> · <a href="https://elevenlabs.io/?pscd=try.elevenlabs.io&amp;ps_partner_key=YmU1NjM0MmQ3OWZi&amp;ps_xid=PJYu2kBPBSADQm&amp;gsxid=PJYu2kBPBSADQm&amp;gspk=YmU1NjM0MmQ3OWZi" target="_blank" rel="noopener">ElevenLabs</a> · <a href="https://vidiq.com/lorena/" target="_blank" rel="noopener">vidIQ</a> · <a href="https://1of10.com/" target="_blank" rel="noopener">1of10</a> · <a href="https://claude.ai/referral/yi8sTrgcvA?s=cowork&amp;v=apps" target="_blank" rel="noopener">Claude / Claude Code</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
