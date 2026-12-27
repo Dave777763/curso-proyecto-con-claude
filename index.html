@@ -64,6 +64,7 @@
     <li><a href="#hyperframes">HyperFrames y Open Design</a></li>
     <li><a href="#setup-claude-code">Setup en 7 piezas</a></li>
     <li><a href="#instagram-composio">Instagram con Composio</a></li>
+    <li><a href="#claude-chrome">Claude in Chrome</a></li>
   </ol>
 </nav>
 
@@ -2283,6 +2284,56 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Recursos</h3>
   <p><a href="https://composio.dev/" target="_blank" rel="noopener">Composio</a> · <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> · <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://www.brevo.com/" target="_blank" rel="noopener">Brevo</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
+</section>
+
+<section id="claude-chrome">
+  <h2>Claude in Chrome: automatiza sin API ni código</h2>
+  <p><a href="https://www.youtube.com/watch?v=xU8xnfH-bvw" target="_blank" rel="noopener">Ver el vídeo: La forma más fácil de automatizar todo, sin API ni código (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Muchas tareas rutinarias (el 80%, según la autora) se automatizan sin n8n ni servidores: Claude navega por ti con tus sesiones iniciadas, aunque la web no tenga API ni MCP.</p>
+
+  <h3>Paso 1: instala y configura</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Instala la extensión Claude in Chrome.</li>
+      <li>En los ajustes de Claude, abre la sección de conexión y actívala (suele venir desactivada).</li>
+      <li>Permite todas las webs o bloquea algunas, como las de tu banco.</li>
+      <li>En Cowork o en un chat, comprueba que aparece Claude in Chrome en Conectores.</li>
+    </ol>
+  </div>
+  <div class="tarjeta verde"><h4>Recomendación</h4>
+    <p>Crea un perfil de Chrome solo para esto: Claude accederá únicamente a las cuentas con sesión iniciada ahí.</p></div>
+
+  <h3>Paso 2: pruébalo</h3>
+  <div class="prompt">Navega a [URL de tu comunidad] y dime si tengo mensajes por responder.</div>
+  <p>No busca en la web: abre un grupo de pestañas y entra con tu sesión. A la derecha ves cada acción (clics, búsquedas, lectura). Después puedes pedirle que responda:</p>
+  <div class="prompt">Responde a [persona] con este texto: «[tu mensaje]». Enséñame cómo queda antes de publicarlo.</div>
+
+  <h3>Paso 3: conviértelo en una skill</h3>
+  <p>La primera vez Claude se equivoca y gasta muchos tokens. Con el proceso ya depurado en una skill, sigue siempre el mismo camino, gasta menos y lo lanzas con un comando. La skill creator de Anthropic ayuda (<a href="#skill-creator">cómo instalarla</a>).</p>
+  <div class="prompt">Crea una skill con este proceso: revisa la sección de bienvenida de mi comunidad y, si hay mensajes pendientes, redacta una respuesta basada en voice.md y enséñamela antes de publicarla.</div>
+
+  <h3>Paso 4: que ocurra solo</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>En la extensión, abre el menú de tres puntos para configurar atajos.</li>
+      <li>Haz la tarea una vez y, en los tres puntos, elige convertirla en tarea (<em>convert to task</em>): Claude crea el atajo a partir de lo que hizo.</li>
+      <li>Elige hora (en el vídeo, 9:15 cada día) y un modelo que no consuma mucho.</li>
+      <li>A esa hora el ordenador debe estar encendido y el navegador disponible.</li>
+    </ol>
+  </div>
+  <p>Ejemplo del vídeo: un resumen diario de novedades de IA desde una lista de X con cuentas de referencia (Higgsfield, OpenAI, Anthropic, Gemini...), enviado por Gmail.</p>
+  <div class="prompt">Revisa los posts de las últimas 24 horas de esta lista de X, detecta herramientas o funciones nuevas, resúmelas con su enlace y envíame el resumen por Gmail a mi propia dirección.</div>
+
+  <h3>Antes de dejarlo solo</h3>
+  <div class="rejilla">
+    <div class="tarjeta naranja"><h4>Actúa en tu nombre</h4><p>Puede publicar y enviar desde tus cuentas. Revisa las primeras ejecuciones y pide aprobación antes de responder a personas.</p></div>
+    <div class="tarjeta naranja"><h4>Desconfía de lo que lee</h4><p>Una web o un mensaje pueden traer instrucciones escondidas para engañar al agente. Usa el perfil aparte y no le des acceso a cuentas sensibles.</p></div>
+    <div class="tarjeta naranja"><h4>Normas de cada red</h4><p>X restringe la automatización fuera de su API: tu cuenta puede quedar limitada o suspendida.</p></div>
+  </div>
+  <p>Para que las respuestas no sean genéricas, combínalo con un proyecto de skills y agentes que conozca tu voz, tu audiencia y tu forma de trabajar.</p>
+
+  <h3>Recursos</h3>
+  <p><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> · <a href="https://claude.com/es/claude-in-chrome" target="_blank" rel="noopener">Claude in Chrome</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
