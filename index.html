@@ -65,6 +65,7 @@
     <li><a href="#setup-claude-code">Setup en 7 piezas</a></li>
     <li><a href="#instagram-composio">Instagram con Composio</a></li>
     <li><a href="#claude-chrome">Claude in Chrome</a></li>
+    <li><a href="#infografias-animadas">Infografías animadas</a></li>
   </ol>
 </nav>
 
@@ -2334,6 +2335,136 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Recursos</h3>
   <p><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a> · <a href="https://claude.com/es/claude-in-chrome" target="_blank" rel="noopener">Claude in Chrome</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
+</section>
+
+<section id="infografias-animadas">
+  <h2>Infografías animadas con Claude y Remotion</h2>
+  <p><a href="https://www.youtube.com/watch?v=0swxMbThNug" target="_blank" rel="noopener">Ver el vídeo: Claude finalmente resolvió las infografías animadas (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Sin After Effects ni diseñador: Claude Code escribe el código de Remotion y el resultado se convierte en una plantilla y una skill que repites con un comando.</p>
+
+  <h3>Por qué funcionan</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Mucho valor de golpe</h4><p>Toda la información se ve desde el primer momento, no aparece por partes como en un motion graphics.</p></div>
+    <div class="tarjeta"><h4>Movimiento ligero</h4><p>Mantiene la atención.</p></div>
+    <div class="tarjeta"><h4>Se guardan</h4><p>Guardar es una señal fuerte para el algoritmo, que da más impresiones. Las genéricas, con colores y voz que no son tuyos, huelen a IA.</p></div>
+  </div>
+
+  <h3>Paso 1: prepara el entorno</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>En Claude Code, abre una carpeta nueva o un proyecto que ya tengas.</li>
+      <li>Pide: «Instala Remotion en el proyecto» (usa <code>npx create-video@latest</code>). Elige la plantilla <em>Blank</em> o una de la web de Remotion.</li>
+      <li>Al terminar tienes los comandos para renderizar y para abrir Remotion Studio, el editor con vista previa.</li>
+    </ol>
+  </div>
+  <p>Remotion es gratis para particulares y equipos pequeños; las empresas más grandes necesitan licencia. Para convertir a GIF hace falta <code>ffmpeg</code>.</p>
+
+  <h3>Paso 2: logos reales</h3>
+  <p>Sin una librería, la IA inventa logos parecidos pero falsos. Con Simple Icons usa los oficiales. Que quede como norma en <code>CLAUDE.md</code> y acepta instalarla como dependencia. No están todas las marcas: si falta una, que no la invente.</p>
+  <div class="prompt">Introduce como norma: cada vez que una infografía necesite logotipos, usaremos la librería https://github.com/simple-icons/simple-icons. Si una marca no está, avísame y no la dibujes de memoria. Anótalo en CLAUDE.md.</div>
+
+  <h3>Paso 3: tu primera infografía</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Busca en Pinterest una referencia por cómo jerarquiza la información (lista, diagrama, composición), no por sus colores.</li>
+      <li>Pégala en el proyecto y escribe el prompt: referencia, contenido, paleta, formato, movimiento, firma y salida.</li>
+      <li>Aprueba primero el visual estático: así no gastas créditos animando algo que no te gusta.</li>
+      <li>Renderiza en MP4 y GIF dentro de una carpeta <code>infografias/</code>. Si no la ves en la app de escritorio, refresca.</li>
+    </ol>
+  </div>
+  <h4>Versión corta</h4>
+  <div class="prompt">Genera una infografía animada con Remotion a partir de la imagen de referencia adjunta.<br>Usa solo el formato y cómo se organiza la información. El contenido es este: [tu contenido].<br>Paleta: [tus colores]. Formato: [1080x1350 vertical / horizontal].<br>Movimiento: cada elemento entra con efecto hook; las líneas conectoras tienen un movimiento en bucle infinito.<br>Firma obligatoria abajo: [tu nombre].<br>Si necesitas logos, usa Simple Icons.<br>Primero enséñame el visual estático. Cuando lo apruebe, renderiza en MP4 y GIF.</div>
+  <h4>Versión completa (la de la autora, con tus datos)</h4>
+  <p>Puedes lograr lo mismo en lenguaje natural. Poco a poco aprenderás los nombres técnicos, como <em>stagger</em> (aparición escalonada).</p>
+<pre>Genera una infografía animada a partir de la imagen de referencia que te adjunto.
+
+1. De la imagen adjunta, coge SOLO la forma: tipo de estructura (hub con ramas,
+   lista, árbol de decisión, tarjetas...), cómo se organiza la información,
+   tipografía y disposición. NUNCA su contenido literal (textos, marcas, cifras):
+   el contenido real te lo doy en el punto 2.
+
+2. Contenido de esta pieza: [tu contenido]
+
+3. Paleta fija, no la extraigas de la referencia:
+   - Fondo: #F6F0E4 (crema)
+   - Tinta / texto principal: #1A1A1A
+   - Acento: #DC7C55 (terracota), para el hub, la palabra clave del título
+     y el elemento de máximo énfasis en cada grupo
+   - Tarjetas: #FFFFFF con borde #E4DBC8
+   - Texto secundario: #6B6B6B
+
+4. Formato: 3:4 vertical (960x1280), 30 fps.
+
+5. Movimiento (fijo, no lo cambies):
+   - Cada elemento aparece con easing tipo spring (damping ~200, mass ~0.6)
+     + interpolate con extrapolateLeft/Right: 'clamp' para opacity, scale y
+     translateY. Nunca aparición lineal ni instantánea.
+   Usa este hook base:
+
+     import {interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+
+     export const useAppear = (appearFrame: number, springDurationInFrames = 18) =&gt; {
+       const frame = useCurrentFrame();
+       const {fps} = useVideoConfig();
+       const localFrame = frame - appearFrame;
+       const progress = spring({
+         frame: localFrame, fps,
+         config: {damping: 200, mass: 0.6},
+         durationInFrames: springDurationInFrames,
+       });
+       const opacity = interpolate(localFrame, [0, springDurationInFrames], [0, 1], {
+         extrapolateLeft: 'clamp', extrapolateRight: 'clamp',
+       });
+       const scale = interpolate(progress, [0, 1], [0.86, 1]);
+       const translateY = interpolate(progress, [0, 1], [14, 0]);
+       return {opacity, scale, translateY};
+     };
+
+   - Stagger: cada elemento entra varios frames después del anterior.
+   - Las líneas conectoras se dibujan de forma progresiva (stroke-dashoffset).
+
+6. Movimiento continuo, imprescindible: cuando hayan aparecido todos los
+   elementos, las líneas conectoras quedan punteadas y en marcha en bucle,
+   hasta el último frame. Por ejemplo:
+
+     const flowOffset = -((frame * 1.4) % 24);
+     // strokeDasharray="3 9" strokeDashoffset={flowOffset}
+
+7. Logos reales: si un elemento es una herramienta o marca real, descarga su SVG
+   de simple-icons antes de dibujar nada:
+
+     curl -sS -o icons/&lt;slug&gt;.svg "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/&lt;slug&gt;.svg"
+
+   Usa el path y el color oficial de la marca. Si no es una marca real, un icono
+   de línea simple en #1A1A1A.
+
+8. Firma obligatoria: [@tu_usuario], texto plano, abajo a la derecha, color
+   #6B6B6B, sin avatar ni icono.
+
+9. Proceso:
+   - Monta los componentes (Root.tsx a 960x1280, palette.ts, useAppear.ts y los
+     propios del patrón que veas en la imagen).
+   - Renderiza un frame intermedio y enséñamelo antes de tocar el vídeo:
+       npx remotion still src/index.ts &lt;CompositionId&gt; out/preview.png --frame=&lt;N&gt;
+   - Ninguna línea debe verse detrás de un texto: las tarjetas llevan fondo sólido.
+   - Cuando lo apruebe, renderiza y convierte a GIF:
+       npx remotion render src/index.ts &lt;CompositionId&gt; out/video.mp4
+       ffmpeg -y -i out/video.mp4 -vf "fps=20,scale=760:-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle" out/video.gif</pre>
+
+  <h3>Paso 4: itera</h3>
+  <p>El primer resultado casi nunca es el que quieres: ajusta colores, marca, nombre o logo. Iterar consume tokens (en el vídeo, 194.000 de contexto), así que sistematiza cuando te guste.</p>
+
+  <h3>Paso 5: plantilla y skill</h3>
+  <div class="prompt">Guarda este resultado como plantilla reutilizable y llámala «listado de herramientas».</div>
+  <p>Con 3 o 4 plantillas tienes un sistema. Después, con la skill creator (<a href="#skill-creator">cómo instalarla</a>):</p>
+  <div class="prompt">/skill-creator Vamos a crear una skill para generar infografías animadas.<br>1. Input: el usuario da el contenido y se elige la plantilla que mejor encaja. Por ahora solo hay «listado de herramientas»; la skill definirá cuándo usar cada una.<br>2. Se estructura el contenido para la plantilla y, si falta información, se busca en fuentes oficiales.<br>3. Se enseña un visual estático y, cuando lo apruebe, se anima.<br>4. Se guarda en MP4 y GIF, con nombre y fecha, en [ruta de tu carpeta infografias].</div>
+  <p>La skill queda en <code>.claude/skills/</code> y la lanzas con su nombre, por ejemplo <code>/crear-infografia</code>.</p>
+
+  <h3>Paso 6 (opcional): publícala</h3>
+  <p>Claude puede publicarla en una red (en el vídeo, LinkedIn): pide confirmación y devuelve la URL. Cómo conectarlo: <a href="#instagram-composio">Composio</a> o <a href="#claude-chrome">Claude in Chrome</a>.</p>
+
+  <h3>Recursos</h3>
+  <p><a href="https://www.remotion.dev/" target="_blank" rel="noopener">Remotion</a> · <a href="https://github.com/simple-icons/simple-icons" target="_blank" rel="noopener">Simple Icons</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
