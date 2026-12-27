@@ -62,6 +62,7 @@
     <li><a href="#avatares-heygen">Avatares con HeyGen</a></li>
     <li><a href="#branding">Branding con IA</a></li>
     <li><a href="#hyperframes">HyperFrames y Open Design</a></li>
+    <li><a href="#setup-claude-code">Setup en 7 piezas</a></li>
   </ol>
 </nav>
 
@@ -2130,6 +2131,102 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Recursos</h3>
   <p><a href="https://github.com/nexu-io/open-design" target="_blank" rel="noopener">Open Design (GitHub)</a> · <a href="https://open-design.ai/es/" target="_blank" rel="noopener">Open Design (descarga)</a> · <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">HyperFrames (repositorio)</a> · <a href="https://hyperframes.heygen.com/" target="_blank" rel="noopener">HyperFrames (web y docs)</a> · <a href="https://geminicli.com/" target="_blank" rel="noopener">Gemini CLI</a> · <a href="https://brandfetch.com/developers" target="_blank" rel="noopener">Brandfetch para desarrolladores</a> · <a href="https://getdesign.md/" target="_blank" rel="noopener">getdesign.md</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
+</section>
+
+<section id="setup-claude-code">
+  <h2>Claude Code para marketing: setup en 7 piezas</h2>
+  <p><a href="https://www.youtube.com/watch?v=vINrPqUxnho" target="_blank" rel="noopener">Ver el vídeo: Claude Code en 33 minutos de cero a pro (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">El rigor de los setups de desarrollo, traducido al marketing, sin saber programar y en lenguaje natural: instalación, estructura, CLAUDE.md, conectores, agentes, skills y operación diaria.</p>
+
+  <h3>1. Instalación</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Web</h4><p>Para probar cosas. No instalas nada ni montas un sistema.</p></div>
+    <div class="tarjeta"><h4>App de escritorio</h4><p>La forma más rápida de empezar (pestaña Code), pero con menos visualización y edición.</p></div>
+    <div class="tarjeta verde"><h4>Terminal dentro de un IDE</h4><p>La más potente: Claude trabaja sobre tus archivos locales y ves y editas todo en la misma pantalla. Es la del vídeo.</p></div>
+  </div>
+  <div class="tarjeta">
+    <ol>
+      <li>Descarga un IDE: Cursor (el del vídeo, gratis con registro), Visual Studio Code o Antigravity.</li>
+      <li>Necesitas una suscripción de pago de Claude; con Pro es suficiente.</li>
+      <li>Copia el comando de instalación para terminal desde la web de Claude Code.</li>
+      <li>Pégalo en la terminal de Cursor (icono de arriba a la derecha). Si falla, usa la terminal del ordenador. No lo instales en las dos: queda duplicado.</li>
+      <li>Si sigue fallando, pide al agente de Cursor que instale Claude Code con ese mismo comando.</li>
+      <li>Escribe <code>claude</code> para iniciarlo, luego <code>/login</code> y elige la cuenta de Claude; autoriza en el navegador.</li>
+    </ol>
+  </div>
+
+  <h3>2. Estructura del proyecto</h3>
+<pre>mi-proyecto/
+├─ CLAUDE.md        contexto, estructura y reglas
+├─ voice.md         tono y voz
+├─ .mcp.json        conexiones externas del proyecto
+├─ .claude/         agentes, skills y configuración
+├─ tools/           herramientas propias
+└─ contenido/
+   ├─ linkedin/     contexto.md, formatos.md
+   └─ substack/</pre>
+  <p>Crea carpetas por área (contenido, partnerships...) y archivos <code>.md</code> con precios, ICP, formatos que te funcionan y forma de trabajar. Así no lo repites en cada prompt. Lo que aplica a todo va en una carpeta de base de conocimiento.</p>
+
+  <h3>3. CLAUDE.md</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>Con tus archivos ya creados, escribe <code>/init</code> y revisa el borrador antes de aceptarlo.</li>
+      <li>Mejóralo con las 4 pautas que ya tienes en <a href="#preparar">Preparar el proyecto</a>, pidiendo que las adapte a lo que hay.</li>
+      <li>No copies dentro el tono de marca: referencia el archivo con <code>@</code>.</li>
+      <li>Mantenlo corto (no más de 200 a 500 líneas): se carga en cada sesión y gasta tokens.</li>
+    </ol>
+  </div>
+
+  <h3>4. Conectores: MCP y tools</h3>
+  <p>Un MCP conecta Claude con herramientas reales para obtener o enviar información. El archivo <code>.mcp.json</code> guarda los del proyecto: mejor 3 por proyecto que uno con 30, porque sus herramientas ocupan contexto.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Busca la URL del MCP en la documentación oficial de la herramienta (en el vídeo, Notion) o en un directorio como Composio.</li>
+      <li>Pide a Claude que lo instale. Si <code>.mcp.json</code> queda vacío, arrástralo a la terminal y pide que lo configure ahí.</li>
+      <li>Abre una terminal nueva, escribe <code>/mcp</code> y autentícate.</li>
+      <li>Revisa <code>.claude/settings.local.json</code>: puedes tener MCP configurados sin activar.</li>
+    </ol>
+  </div>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Productividad</h4><p>Notion, Gmail y Google Calendar.</p></div>
+    <div class="tarjeta"><h4>Contenido</h4><p>Higgsfield (imagen y vídeo, de pago) y Metricool (programar publicaciones).</p></div>
+    <div class="tarjeta"><h4>Extras</h4><p>Context7 (documentación actualizada) y Playwright (manejar el navegador).</p></div>
+  </div>
+  <p><strong>Tools:</strong> código propio que Claude escribe una vez y se ejecuta siempre igual, sin MCP y gastando muchos menos tokens. Ejemplos: capturas de pantalla, transcribir audio o conectar una API sin MCP (como la de YouTube).</p>
+  <div class="prompt">/plan vamos a crear una tool para que yo te dé una URL y tú me devuelvas una captura de pantalla. Guárdala en tools/screenshot y deja los resultados en su carpeta output.</div>
+
+  <h3>5. Agentes</h3>
+  <p>Un prompt da una respuesta; un agente recibe un objetivo y lo lleva de principio a fin, reintentando si falla. En el vídeo se crean tres: investigar, escribir y revisar.</p>
+  <div class="tarjeta naranja"><h4>Aviso: cambio en /agents</h4>
+    <p>Desde las versiones posteriores a la 2.1.197, <code>/agents</code> ya no abre el asistente que se ve en el vídeo. Pide el agente a Claude o crea el archivo en <code>.claude/agents/</code>. <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Documentación</a></p></div>
+  <div class="tarjeta">
+    <ol>
+      <li>Elige si es de proyecto o personal (para todos tus proyectos).</li>
+      <li>Describe su tarea.</li>
+      <li>Decide sus herramientas, color y memoria. En el vídeo el revisor no tiene memoria, para no mezclar redes: usa el archivo de contexto de cada carpeta.</li>
+    </ol>
+  </div>
+  <div class="prompt">Crea un agente revisor en este proyecto: puntúa los textos del 1 al 10 contra la voz de marca. Con 8 o más, apruébalos; si no, indica qué cambiar y que vuelvan al agente de redacción.</div>
+
+  <h3>6. Skills</h3>
+  <p>Un manual de instrucciones para una tarea: con un solo comando lanzas todo el flujo de agentes. Hay tres formas de crearla:</p>
+  <div class="rejilla">
+    <div class="tarjeta"><h4>Desde una tarea que ya funcionó</h4><p>Haz el flujo a mano (investigar, escribir, revisar y guardar) y, si te gusta, pide que lo convierta en skill con un ejemplo de salida.</p></div>
+    <div class="tarjeta"><h4>Con skill-creator</h4><p>Descríbela desde cero. Sirve también para validar el formato (<a href="#skill-creator">cómo instalarla</a>).</p></div>
+    <div class="tarjeta"><h4>De terceros</h4><p>Búscalas en GitHub («skills marketing»). Léelas antes de instalar. En el vídeo, una de investigación en redes: <code>/last30days</code>.</p></div>
+  </div>
+  <div class="prompt">Convierte el flujo que acabamos de hacer en una skill llamada crear-linkedin, con las instrucciones paso a paso y un ejemplo de salida. Guárdala en .claude/skills/crear-linkedin/SKILL.md y valida su formato con skill-creator.</div>
+
+  <h3>7. Operación diaria</h3>
+  <div class="rejilla">
+    <div class="tarjeta"><h4><code>/plan</code></h4><p>Planifica antes de ejecutar: verificas el paso a paso y ahorras créditos.</p></div>
+    <div class="tarjeta"><h4><code>/loop</code></h4><p>Repite una tarea cada cierto tiempo, con el ordenador encendido y la sesión abierta.</p></div>
+    <div class="tarjeta"><h4><code>/help</code></h4><p>Lista todos los comandos.</p></div>
+  </div>
+  <div class="tarjeta naranja"><h4>Omitir permisos, con cuidado</h4>
+    <p><code>claude --dangerously-skip-permissions</code> deja que Claude actúe sin pedirte permiso. Solo para flujos muy probados y en un entorno aislado: puede borrar o cambiar archivos sin avisar.</p></div>
+  <div class="tarjeta verde"><h4>No olvides: mantén vivo CLAUDE.md</h4>
+    <p>Pide a Claude que lo actualice con lo que has creado o edítalo a mano. Repetir <code>/init</code> puede hacerte perder parte de lo que ya tenías.</p></div>
 </section>
 </main>
 </div>
