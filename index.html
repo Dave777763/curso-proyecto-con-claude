@@ -56,6 +56,7 @@
     <li><a href="#hiperrealismo-video">Hiperrealismo en vídeo</a></li>
     <li><a href="#fotografia-producto">Fotografía de producto</a></li>
     <li><a href="#influencer-ia">Influencer con IA</a></li>
+    <li><a href="#spot-publicitario">Spot publicitario con IA</a></li>
   </ol>
 </nav>
 
@@ -1712,6 +1713,60 @@ Cuando existan 3 archivos en contenido/posts/[fecha]/ y me hayas impreso un resu
 
   <h3>Herramientas</h3>
   <p><a href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a> · <a href="https://labs.google.com/" target="_blank" rel="noopener">Google Flow (Labs)</a> · <a href="https://higgsfield.ai/" target="_blank" rel="noopener">Higgsfield</a> · <a href="https://miro.com/" target="_blank" rel="noopener">Miro</a> · <a href="https://excalidraw.com/" target="_blank" rel="noopener">Excalidraw</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a></p>
+</section>
+
+<section id="spot-publicitario">
+  <h2>Spot publicitario con IA</h2>
+  <p><a href="https://www.youtube.com/watch?v=aerDhc9BDnc" target="_blank" rel="noopener">Ver el vídeo: Cree un anuncio con IA de 200.000$, flujo completo (Lorena Bordonaba, YouTube)</a></p>
+  <p class="intro">Cómo replicar un spot de televisión, valorado entre 140.000 y 400.000 €, por menos de 20 €. El ejemplo parodia un anuncio de la lotería de 2009 con una abuela, un gato y un café, usando Higgsfield, Nano Banana Pro y Kling 3.0.</p>
+  <p>Kling 3.0 mejora la consistencia entre tomas, genera varios planos con un solo prompt y logra expresiones muy realistas y mejor sincronización labial.</p>
+
+  <h3>Paso 1: estructura y bloques</h3>
+  <p>No puedes pedir un anuncio entero: los modelos de vídeo generan clips de 3 a 15 segundos. Divide tu idea en bloques y decide las tomas antes de generar nada.</p>
+  <div class="tarjeta">
+    <ol>
+      <li>Analiza tu referencia y haz una captura cada vez que cambie el plano.</li>
+      <li>Trata cada bloque como una miniescena, con un frame inicial y otro final independientes.</li>
+      <li>Así controlas cómo empieza y termina cada toma, y luego las encadenas.</li>
+    </ol>
+  </div>
+
+  <h3>Paso 2: imágenes base con Nano Banana Pro</h3>
+  <div class="tarjeta">
+    <ol>
+      <li>En Higgsfield, entra en Imagen → Nano Banana Pro.</li>
+      <li>Crea primero la base visual: el estilo de la casa, la luz y el aspecto general.</li>
+      <li>Úsala como referencia y pide iteraciones.</li>
+      <li>Genera de más y descarta: en el vídeo se hicieron unas 20 y se usaron bastantes menos.</li>
+      <li>Guarda los frames buenos en una carpeta.</li>
+    </ol>
+  </div>
+
+  <h3>Paso 3: consistencia con Elements</h3>
+  <p>En Higgsfield, entra en Vídeo y elige Kling 3.0. Con <em>Elements</em> creas un personaje (en el vídeo, Antonia y el gato Paco) con fotos desde varios ángulos y una breve descripción. Después basta escribir «Antonia está sentada en la mesa»: el elemento ya aporta sus fotos, su pelo y su ropa.</p>
+
+  <h3>Paso 4: prompts y clips</h3>
+  <p>Estructura del prompt:</p>
+  <div class="prompt">Cámara: [plano y movimiento]. Sujeto: [personaje o elemento]. Acción: [qué ocurre hasta el frame final]. Escenario: [lugar]. Iluminación: [tipo de luz]. Audio: [voz, sonidos o música].</div>
+  <p>Pon el frame inicial y el final de Nano Banana, describe lo que ocurre entre ambos y genera. Repite con cada escena.</p>
+
+  <h3>Multi-shot: varios planos en una generación</h3>
+  <p>Añade un prompt por acción («el gato choca la mano», «está comiendo», «se tumba») y controla la duración, de 3 a 15 segundos. Se mantienen la escena, la alfombra y el gato, y el modelo resuelve las transiciones.</p>
+  <p>En la prueba del vídeo admitió hasta 6 prompts; la guía de Higgsfield habla de hasta 5 planos.</p>
+
+  <div class="rejilla dos">
+    <div class="tarjeta amarillo"><h4>No sale a la primera</h4>
+      <p>Cuenta con 3 a 5 variaciones por bloque, probando distintas formas de referenciar y de escribir el prompt.</p></div>
+    <div class="tarjeta"><h4>Truco: la voz</h4>
+      <p>Describe siempre igual la voz de cada personaje y saldrá la misma.</p></div>
+  </div>
+  <div class="prompt">La señora habla con una voz en castellano con acento peninsular.</div>
+
+  <h3>Edición final</h3>
+  <p>Descarga los clips, móntalos en orden en CapCut y añade la música.</p>
+
+  <h3>Recursos</h3>
+  <p><a href="https://www.youtube.com/watch?v=Qw3tU0HTwos" target="_blank" rel="noopener">Anuncio original (referencia)</a> · <a href="https://higgsfield.ai/kling-3.0" target="_blank" rel="noopener">Kling 3.0 en Higgsfield</a> · <a href="https://higgsfield.ai/es/blog/Kling-3.0-is-on-Higgsfield-User-Guide-AI-Video-Generation" target="_blank" rel="noopener">Guía y prompts de Kling 3.0</a> · <a href="https://www.capcut.com/" target="_blank" rel="noopener">CapCut</a> · <a href="https://lorenabordonaba.substack.com/" target="_blank" rel="noopener">Newsletter de Lorena Bordonaba</a></p>
 </section>
 </main>
 </div>
